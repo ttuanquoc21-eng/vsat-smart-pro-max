@@ -83,30 +83,6 @@
     .rules-check { display: flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 700; color: var(--strong); cursor: pointer; }
     .rules-check input { width: 17px; height: 17px; accent-color: var(--danger); cursor: pointer; flex-shrink: 0; }
 
-    /* Modal Xem file toàn màn hình */
-    .viewer-modal {
-      position: fixed; inset: 0; z-index: 145; display: none; place-items: center; padding: 16px;
-      background: rgba(2, 6, 23, 0.88); backdrop-filter: blur(10px);
-    }
-    .viewer-modal.open { display: grid; }
-    .viewer-sheet {
-      width: 100%; max-width: 960px; max-height: 92vh; display: flex; flex-direction: column;
-      border-radius: 22px; border: 1.5px solid rgba(56, 189, 248, 0.55);
-      background: var(--surface); color: var(--text); overflow: hidden; box-shadow: 0 24px 64px rgba(2, 6, 23, 0.75);
-    }
-    .viewer-head {
-      padding: 14px 18px; border-bottom: 1px solid var(--border); background: var(--surface-2);
-      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-    }
-    .viewer-body { padding: 16px 18px; overflow: auto; flex: 1; display: grid; place-items: center; min-height: 260px; }
-    .viewer-body img { max-width: 100%; max-height: 74vh; border-radius: 12px; object-fit: contain; }
-    .viewer-body iframe { width: 100%; height: 74vh; border: 1px solid var(--border); border-radius: 12px; background: #fff; }
-    .viewer-body video, .viewer-body audio { width: 100%; max-height: 72vh; border-radius: 12px; }
-    .viewer-body pre {
-      width: 100%; margin: 0; padding: 14px; border-radius: 12px; border: 1px solid var(--border);
-      background: var(--surface-2); color: var(--strong); font-size: 12.5px; white-space: pre-wrap; word-break: break-word; max-height: 72vh; overflow: auto;
-    }
-
     /* Auth */
     .auth-wrap { min-height: 100vh; display: grid; place-items: center; padding: 20px; position: relative; z-index: 2; }
     .auth-card { width: 100%; max-width: 420px; background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 26px; box-shadow: 0 18px 40px rgba(2, 6, 23, 0.25); }
@@ -163,8 +139,8 @@
     .gamify-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
     .gamify-title { margin: 0 0 4px; font-size: 18px; font-weight: 800; }
     .gamify-sub { margin: 0; font-size: 13px; opacity: 0.92; }
-    .btn-checkin { border: 0; border-radius: 14px; padding: 11px 16px; background: #dc2626; color: #fff; font-weight: 800; font-size: 13px; cursor: pointer; box-shadow: 0 6px 16px rgba(220, 38, 38, 0.4); }
-    .btn-checkin.done { background: rgba(255, 255, 255, 0.2); color: #fff; border: 1px solid rgba(255, 255, 255, 0.4); box-shadow: none; cursor: default; }
+    .btn-checkin { border: 0; border-radius: 14px; padding: 11px 16px; background: #dc2626; color: #fff; font-weight: 800; font-size: 13px; cursor: pointer; box-shadow: 0 6px 16px rgba(220, 38, 38, 0.4); white-space: nowrap; }
+    .btn-checkin.done { background: rgba(255, 255, 255, 0.2); color: #fff; border: 1px solid rgba(255, 255, 255, 0.4); box-shadow: none; cursor: not-allowed; }
     .xp-wrap { margin-top: 14px; }
     .xp-meta { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 6px; }
     .xp-bar { height: 9px; border-radius: 999px; background: rgba(255, 255, 255, 0.24); overflow: hidden; }
@@ -200,7 +176,7 @@
     .scale-pill.red { background: rgba(239, 68, 68, 0.22); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.55); }
     html[data-theme="light"] .scale-pill.red { color: #991b1b; }
 
-    /* Upload Zone (max 5GB) & Kho file đã tải lên */
+    /* Upload Zone */
     .dropzone {
       border: 2px dashed rgba(239, 68, 68, 0.75); border-radius: 16px; padding: 18px;
       background: rgba(239, 68, 68, 0.08); text-align: center; cursor: pointer; transition: border-color 0.15s ease, background 0.15s ease;
@@ -208,33 +184,11 @@
     .dropzone.dragover { border-color: var(--gold); background: rgba(250, 204, 21, 0.14); }
     .upload-progress { height: 8px; border-radius: 999px; background: var(--surface); overflow: hidden; margin-top: 10px; display: none; }
     .upload-progress > i { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, #ef4444, #f97316); transition: width 0.2s ease; }
-
-    .vault-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
-    .vault-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    @media (max-width: 720px) { .vault-grid { grid-template-columns: 1fr; } }
-    .file-card {
-      border-radius: 16px; border: 1px solid var(--border); background: var(--surface-2); padding: 12px;
-      display: flex; flex-direction: column; gap: 10px;
+    .file-list { margin-top: 12px; display: grid; gap: 8px; }
+    .file-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding: 10px 12px; border-radius: 14px; border: 1px solid rgba(239, 68, 68, 0.35); background: rgba(239, 68, 68, 0.08);
     }
-    .file-card.active-preview { border-color: var(--cyan); box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.22); }
-    .file-thumb {
-      width: 100%; height: 156px; border-radius: 12px; border: 1px solid var(--border);
-      background: var(--surface); overflow: hidden; display: grid; place-items: center;
-    }
-    .file-thumb img { width: 100%; height: 100%; object-fit: cover; }
-    .file-thumb iframe { width: 100%; height: 100%; border: 0; background: #fff; }
-    .file-thumb video { width: 100%; height: 100%; object-fit: contain; background: #020617; }
-    .file-thumb pre { width: 100%; height: 100%; margin: 0; padding: 8px; font-size: 11px; overflow: hidden; color: var(--text); text-align: left; }
-    .file-actions { display: flex; gap: 6px; flex-wrap: wrap; }
-    .preview-stage {
-      margin-top: 14px; border-radius: 18px; border: 1.5px solid rgba(56, 189, 248, 0.45);
-      background: var(--surface-2); padding: 14px;
-    }
-    .preview-stage-body { margin-top: 10px; display: grid; place-items: center; }
-    .preview-stage-body img { max-width: 100%; max-height: 440px; border-radius: 12px; object-fit: contain; }
-    .preview-stage-body iframe { width: 100%; height: 460px; border: 1px solid var(--border); border-radius: 12px; background: #fff; }
-    .preview-stage-body video, .preview-stage-body audio { width: 100%; max-height: 420px; border-radius: 12px; }
-    .preview-stage-body pre { width: 100%; margin: 0; padding: 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--strong); font-size: 12.5px; white-space: pre-wrap; word-break: break-word; max-height: 360px; overflow: auto; }
 
     /* Combo & Wheel Picker Goals */
     .combo-toolbar { display: grid; grid-template-columns: 1.2fr 1.4fr auto; gap: 10px; margin-bottom: 14px; align-items: center; }
@@ -416,31 +370,13 @@
 <body>
   <canvas id="fx-canvas" aria-hidden="true"></canvas>
 
-  <!-- MODAL XEM FILE TOÀN MÀN HÌNH -->
-  <div id="file-viewer-modal" class="viewer-modal" role="dialog" aria-modal="true" aria-labelledby="viewer-title">
-    <div class="viewer-sheet">
-      <div class="viewer-head">
-        <div style="min-width:0;">
-          <div id="viewer-title" style="font-weight:900; font-size:15px; color:var(--strong); word-break:break-word;">Xem file</div>
-          <div id="viewer-meta" class="mono" style="font-size:11.5px; color:var(--muted); margin-top:2px;"></div>
-        </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <a id="viewer-newtab" class="btn btn-soft" target="_blank" rel="noopener" style="text-decoration:none;">Mở tab mới</a>
-          <a id="viewer-download" class="btn btn-green" download style="text-decoration:none;">Tải về</a>
-          <button id="btn-viewer-close" class="btn btn-red" type="button">✕ Đóng</button>
-        </div>
-      </div>
-      <div id="viewer-body" class="viewer-body"></div>
-    </div>
-  </div>
-
   <!-- BẢNG QUY LUẬT SỬ DỤNG WEB -->
   <div id="rules-modal" class="rules-modal" role="dialog" aria-modal="true" aria-labelledby="rules-title">
     <div class="rules-sheet">
       <div class="rules-head">
         <div>
           <div id="rules-title" style="font-weight:900; font-size:18px; color:var(--strong);">📜 Quy luật sử dụng V-SAT SMART PRO MAX</div>
-          <div style="font-size:12.5px; color:var(--muted); margin-top:2px;">Phiên bản v1.5 • Lưu bền vững IndexedDB (Max 5GB/file) • Mục quan trọng tô đỏ</div>
+          <div style="font-size:12.5px; color:var(--muted); margin-top:2px;">Phiên bản v1.3 • Mỗi mục 1 màu riêng • Tải file tách mục riêng • Mục quan trọng tô đỏ</div>
         </div>
         <button id="btn-rules-close" class="btn btn-soft" type="button" title="Đóng tạm thời">✕</button>
       </div>
@@ -481,8 +417,8 @@
             </tr>
             <tr class="rule-critical">
               <td class="mono nowrap"><strong>11</strong></td>
-              <td class="nowrap"><strong>🔴 Tải file (tối đa 5GB)</strong></td>
-              <td>Mỗi file tải lên không vượt quá 5 GB (5120 MB). File được lưu trực tiếp trong IndexedDB của trình duyệt để mở lại sau khi tải lại trang; dung lượng khả dụng phụ thuộc ổ đĩa/trình duyệt.</td>
+              <td class="nowrap"><strong>🔴 Tải file (tối đa 1GB)</strong></td>
+              <td>Mỗi file tải lên không vượt quá 1 GB (1024 MB). Không tải file vi phạm bản quyền/mã độc; file nặng chỉ giữ trong phiên trình duyệt trừ khi nối kho lưu trữ đám mây.</td>
             </tr>
           </tbody>
         </table>
@@ -510,9 +446,8 @@
         </div>
       </div>
       <h1 style="margin:0 0 6px; font-size:22px; color:var(--strong);">Đăng nhập để vào web</h1>
-      <p style="margin:0; color:var(--muted); font-size:14px;">Xác thực Google trước khi mở tổ hợp V-SAT, đề 25 câu, nhiệm vụ EXP, đồng hồ, hiệu ứng, kho tải file (5GB) &amp; 25 rank.</p>
+      <p style="margin:0; color:var(--muted); font-size:14px;">Xác thực Google trước khi mở tổ hợp V-SAT, đề 25 câu, nhiệm vụ EXP, đồng hồ, hiệu ứng, tải file &amp; 25 rank.</p>
       <button id="btn-google" class="btn-google" type="button">Đăng nhập bằng Google</button>
-      <button id="btn-guest" class="btn-google" type="button" style="margin-top:10px; background:var(--surface-2); color:var(--strong); border:1px solid var(--border);">Vào nhanh chế độ khách (chỉ lưu máy)</button>
       <div id="auth-status" class="auth-status">Đang kiểm tra phiên đăng nhập...</div>
     </div>
   </div>
@@ -548,7 +483,7 @@
         <button class="drawer-item" id="drawer-open-rules" type="button">🔴 Quy luật sử dụng web (Điều 11)</button>
         <button class="drawer-item" data-page="room">Phòng mã</button>
         <button class="drawer-item" data-page="chat">Trò chuyện bạn bè</button>
-        <button class="drawer-item" data-page="files">🔴 Tải file &amp; Kho đã tải (Max 5GB)</button>
+        <button class="drawer-item" data-page="files">🔴 Tải file (Max 1GB)</button>
         <button class="drawer-item" data-page="profile">Hồ sơ &amp; Đăng xuất</button>
       </aside>
     </div>
@@ -636,6 +571,13 @@
             </div>
           </div>
           <div id="practice-chips" class="chips"></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:12px;">
+            <select id="exam-pack-select" class="exam-select" style="flex:1; min-width:220px;" aria-label="Chọn bộ đề"></select>
+            <button id="btn-import-exam" class="btn btn-teal" type="button">Tải đề JSON</button>
+            <button id="btn-download-exam-sample" class="btn btn-soft" type="button">Tải mẫu JSON</button>
+            <button id="btn-delete-exam" class="btn btn-danger" type="button">Xóa đề đã tải</button>
+            <input id="exam-json-input" type="file" accept="application/json,.json" style="display:none;" />
+          </div>
           <div class="exam-bar">
             <div class="exam-bar-group">
               <select id="exam-duration" class="exam-select" aria-label="Chọn thời gian làm bài">
@@ -763,38 +705,20 @@
       <section id="page-files" class="page">
         <div class="section-card important-red">
           <div class="section-head">
-            <h2>🔴 Tải file • Điều 11 (tối đa 5GB)</h2>
+            <h2>🔴 Mục Tải file • Điều 11 (tối đa 1GB)</h2>
             <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-              <span class="scale-pill red mono">Max: 5 GB / file • IndexedDB</span>
+              <span class="scale-pill red mono">Max: 1 GB / file</span>
               <button id="btn-open-rules-files" class="btn btn-soft" type="button">Xem Điều 11</button>
             </div>
           </div>
-          <div id="file-dropzone" class="dropzone" tabindex="0" role="button" aria-label="Chọn hoặc kéo thả file tối đa 5GB">
+          <div id="file-dropzone" class="dropzone" tabindex="0" role="button" aria-label="Chọn hoặc kéo thả file tối đa 1GB">
             <div style="font-weight:800; color:var(--strong);">Kéo thả file vào đây hoặc bấm để chọn</div>
-            <div style="font-size:12.5px; color:var(--muted); margin-top:4px;">Hỗ trợ mọi định dạng (Ảnh, PDF, DOCX, ZIP, MP4, MP3, TXT...) • Giới hạn 5 GB (5120 MB) / file • Lưu bền vững trên trình duyệt</div>
-            <input id="user-file-input" type="file" multiple style="display:none;" />
+            <div style="font-size:12.5px; color:var(--muted); margin-top:4px;">Hỗ trợ mọi định dạng (PDF, DOCX, ZIP, MP4, ảnh...) • Giới hạn 1024 MB / file</div>
+            <input id="user-file-input" type="file" style="display:none;" />
             <div id="upload-progress" class="upload-progress"><i id="upload-progress-bar"></i></div>
             <div id="upload-status" class="mono" style="font-size:12px; color:#fca5a5; margin-top:8px;"></div>
           </div>
-        </div>
-
-        <div class="section-card">
-          <div class="section-head">
-            <h2>📂 Kho file đã lưu &amp; Mở trực tiếp trên web</h2>
-            <span id="vault-stats-pill" class="scale-pill mono">0 file • 0 B</span>
-          </div>
-          <div class="vault-toolbar">
-            <div id="vault-filter-chips" class="chips" style="margin-bottom:0;">
-              <button class="chip active" type="button" data-filter="all">Tất cả</button>
-              <button class="chip" type="button" data-filter="image">Ảnh</button>
-              <button class="chip" type="button" data-filter="pdf">PDF</button>
-              <button class="chip" type="button" data-filter="media">Video/Audio</button>
-              <button class="chip" type="button" data-filter="text">Văn bản</button>
-            </div>
-            <button id="btn-clear-files" class="btn btn-danger" type="button">Xóa tất cả</button>
-          </div>
-          <div id="uploaded-file-list" class="vault-grid"></div>
-          <div id="file-preview-stage" class="preview-stage" style="display:none;"></div>
+          <div id="uploaded-file-list" class="file-list"></div>
         </div>
       </section>
 
@@ -829,7 +753,7 @@
         <button class="nav-btn" data-page="fx">Hiệu ứng</button>
         <button class="nav-btn" data-page="room">Phòng</button>
         <button class="nav-btn" data-page="chat">Chat</button>
-        <button class="nav-btn" data-page="files">🔴 Kho file</button>
+        <button class="nav-btn" data-page="files">🔴 Tải file</button>
         <button class="nav-btn" data-page="profile">Hồ sơ</button>
       </div>
     </nav>
@@ -870,9 +794,8 @@
 
     const SUPABASE_URL = 'https://fbbsfobhbfocfyheqjtq.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_Nl9ZvDZFG126OM6LLouhaA_vDwE6wkR';
-    const MAX_FILE_BYTES = 5 * 1024 * 1024 * 1024; // 5 GB
-    const VAULT_DB_NAME = 'vsat_smart_pro_max_vault_v1';
-    const VAULT_STORE = 'files';
+    const MAX_FILE_BYTES = 1024 * 1024 * 1024; // 1 GB
+    const CHECKIN_COOLDOWN_MS = 24 * 60 * 60 * 1000; // 24 giờ
 
     const SUBJECT_LABELS = {
       math: 'Toán học', physics: 'Vật lí', chemistry: 'Hóa học', biology: 'Sinh học',
@@ -922,12 +845,54 @@
       ['#fbbf24', '#92400e'], ['#f87171', '#991b1b'], ['#38bdf8', '#7c3aed'], ['#fde047', '#dc2626']
     ];
 
+    const EXAM_SAMPLE_PACK = {
+      subject: 'math',
+      title: 'Đề mẫu V-SAT (4 dạng chuẩn)',
+      questions: [
+        {
+          type: 'tf4',
+          tag: 'Đúng / Sai (4 ý)',
+          q: 'Câu 1: Xét hàm số f(x) = x² - 4x + 3.',
+          explain: 'a, c, d đúng; b sai vì đỉnh là (2; -1).',
+          items: [
+            { k: 'a', label: 'a) Đồ thị là parabol bề lõm hướng lên.', ans: true },
+            { k: 'b', label: 'b) Tọa độ đỉnh là I(-2; -1).', ans: false },
+            { k: 'c', label: 'c) Hàm số đồng biến trên (2; +∞).', ans: true },
+            { k: 'd', label: 'd) Giá trị nhỏ nhất trên R bằng -1.', ans: true }
+          ]
+        },
+        {
+          type: 'mcq',
+          tag: 'Trắc nghiệm 4 lựa chọn',
+          q: 'Câu 2: Nghiệm của phương trình 2x + 6 = 0 là:',
+          explain: '2x = -6 => x = -3.',
+          opts: ['A. x = -3', 'B. x = 3', 'C. x = -6', 'D. x = 6'],
+          ans: 0
+        },
+        {
+          type: 'match',
+          tag: 'Ghép cột',
+          q: 'Câu 3: Ghép công thức với giá trị tương ứng.',
+          explain: 'sin²x + cos²x = 1 là hằng đẳng thức lượng giác cơ bản.',
+          colA: 'sin²x + cos²x',
+          colB: ['1. Bằng 1', '2. Bằng 0', '3. Bằng tan²x'],
+          ans: '1. Bằng 1'
+        },
+        {
+          type: 'short',
+          tag: 'Trả lời ngắn',
+          q: 'Câu 4: Giá trị của 15 + 27 là bao nhiêu?',
+          explain: '15 + 27 = 42.',
+          ans: '42'
+        }
+      ]
+    };
+
     const CHAT_KEY = 'vsat_max_chat_v2';
     const THEME_KEY = 'vsat_max_theme_v1';
     const SOUND_KEY = 'vsat_max_sound_v1';
     const TICK_KEY = 'vsat_max_tick_v1';
     const RULES_KEY = 'vsat_max_rules_accepted_v1';
-    const GUEST_KEY = 'vsat_max_guest_session_v1';
 
     const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
       auth: { flowType: 'pkce', detectSessionInUrl: true, persistSession: true, autoRefreshToken: true }
@@ -939,137 +904,22 @@
     const drawerBackdrop = document.getElementById('drawer-backdrop');
     const rankModal = document.getElementById('rank-modal');
     const rulesModal = document.getElementById('rules-modal');
-    const viewerModal = document.getElementById('file-viewer-modal');
     const rulesCheck = document.getElementById('rules-agree-check');
     const rulesAcceptBtn = document.getElementById('btn-rules-accept');
 
-    let currentUser = null, isGuestSession = false, activeSubjectId = 'math', answers = {}, flags = {}, graded = false;
+    let currentUser = null, activeSubjectId = 'math', answers = {}, flags = {}, graded = false;
     let remainingSec = 90 * 60, timerId = null;
     let soundEnabled = localStorage.getItem(SOUND_KEY) !== 'off';
     let tickEnabled = localStorage.getItem(TICK_KEY) !== 'off';
     let tickStep = 0;
     let audioCtx = null;
-
-    // Kho file lưu bền vững qua IndexedDB
-    let vaultDbPromise = null;
-    const vaultItems = new Map(); // id -> { id, ownerKey, name, size, type, kind, uploadedAt, textPreview, blob }
-    const activeObjectUrls = new Map(); // `${scope}:${id}` -> objectUrl
-    let activeFileFilter = 'all';
-    let activePreviewId = null;
-    let viewerFileId = null;
-
-    function ownerScope() { return currentUser?.id || 'guest'; }
-
-    function openVaultDb() {
-      if (vaultDbPromise) return vaultDbPromise;
-      vaultDbPromise = new Promise((resolve, reject) => {
-        if (!('indexedDB' in window)) return reject(new Error('IndexedDB không khả dụng'));
-        const req = indexedDB.open(VAULT_DB_NAME, 1);
-        req.onupgradeneeded = () => {
-          const db = req.result;
-          if (!db.objectStoreNames.contains(VAULT_STORE)) {
-            const store = db.createObjectStore(VAULT_STORE, { keyPath: 'id' });
-            store.createIndex('ownerKey', 'ownerKey', { unique: false });
-          }
-        };
-        req.onsuccess = () => resolve(req.result);
-        req.onerror = () => reject(req.error || new Error('Không mở được IndexedDB'));
-      });
-      return vaultDbPromise;
-    }
-
-    async function idbPutFile(record) {
-      const db = await openVaultDb();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(VAULT_STORE, 'readwrite');
-        tx.objectStore(VAULT_STORE).put(record);
-        tx.oncomplete = () => resolve();
-        tx.onerror = () => reject(tx.error);
-      });
-    }
-
-    async function idbGetOwnerFiles(ownerKey) {
-      const db = await openVaultDb();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(VAULT_STORE, 'readonly');
-        const idx = tx.objectStore(VAULT_STORE).index('ownerKey');
-        const req = idx.getAll(ownerKey);
-        req.onsuccess = () => resolve(req.result || []);
-        req.onerror = () => reject(req.error);
-      });
-    }
-
-    async function idbDeleteFile(id) {
-      const db = await openVaultDb();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(VAULT_STORE, 'readwrite');
-        tx.objectStore(VAULT_STORE).delete(id);
-        tx.oncomplete = () => resolve();
-        tx.onerror = () => reject(tx.error);
-      });
-    }
-
-    function revokeScopeUrls(prefix = '') {
-      for (const [k, url] of activeObjectUrls.entries()) {
-        if (!prefix || k.startsWith(prefix)) {
-          URL.revokeObjectURL(url);
-          activeObjectUrls.delete(k);
-        }
-      }
-    }
-
-    function getFileObjectUrl(record, slot = 'card') {
-      const k = `${slot}:${record.id}`;
-      const existing = activeObjectUrls.get(k);
-      if (existing) return existing;
-      const url = URL.createObjectURL(record.blob);
-      activeObjectUrls.set(k, url);
-      return url;
-    }
-
-    function releaseFileObjectUrl(id) {
-      for (const slot of ['card', 'stage', 'viewer']) {
-        const k = `${slot}:${id}`;
-        const url = activeObjectUrls.get(k);
-        if (url) { URL.revokeObjectURL(url); activeObjectUrls.delete(k); }
-      }
-    }
-
-    async function loadVaultForCurrentOwner() {
-      const owner = ownerScope();
-      revokeScopeUrls();
-      vaultItems.clear();
-      activePreviewId = null;
-      try {
-        const rows = await idbGetOwnerFiles(owner);
-        rows.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-        for (const row of rows) {
-          if (row && row.id && row.blob instanceof Blob) {
-            vaultItems.set(row.id, row);
-          }
-        }
-        activePreviewId = rows[0]?.id || null;
-      } catch (err) {
-        console.warn('Vault load error:', err);
-      }
-      renderUploadedFiles();
-    }
+    const sessionFiles = new Map();
 
     function formatBytes(bytes) {
       if (!Number.isFinite(bytes) || bytes <= 0) return '0 B';
       const units = ['B', 'KB', 'MB', 'GB'];
       const i = Math.min(units.length - 1, Math.floor(Math.log(bytes) / Math.log(1024)));
       return `${(bytes / Math.pow(1024, i)).toFixed(i >= 2 ? 2 : 0)} ${units[i]}`;
-    }
-
-    function detectKind(file) {
-      const type = (file.type || '').toLowerCase();
-      const name = (file.name || '').toLowerCase();
-      if (type.startsWith('image/') || /\.(png|jpe?g|gif|webp|bmp|svg)$/.test(name)) return 'image';
-      if (type === 'application/pdf' || name.endsWith('.pdf')) return 'pdf';
-      if (type.startsWith('video/') || type.startsWith('audio/') || /\.(mp4|webm|ogg|mp3|wav|m4a)$/.test(name)) return 'media';
-      if (type.startsWith('text/') || /\.(txt|md|json|csv|log|html|css|js|ts|py|xml|yaml|yml)$/.test(name)) return 'text';
-      return 'other';
     }
 
     function openRulesModal() {
@@ -1139,11 +989,17 @@
       return `<svg width="${size}" height="${size}" viewBox="0 0 48 48" style="flex-shrink:0; filter:${locked ? 'grayscale(0.9) opacity(0.55)' : `drop-shadow(0 0 8px ${c1}88)`};"><defs><linearGradient id="g${idx}_${size}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><polygon points="24,3 41,11 43,29 24,45 5,29 7,11" fill="url(#g${idx}_${size})" stroke="#fef08a" stroke-width="2"/>${crown || `<polygon points="24,13 27.6,20.3 35.6,21.5 29.8,27.1 31.2,35.1 24,31.3 16.8,35.1 18.2,27.1 12.4,21.5 20.4,20.3" fill="#fffbeb"/>`}</svg>`;
     }
 
-    function ensureAudio() { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); if (audioCtx.state === 'suspended') audioCtx.resume(); return audioCtx; }
+    function ensureAudio(allowResume = false) {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (allowResume && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+      return audioCtx;
+    }
     function playTone(kind) {
       if (!soundEnabled) return;
       try {
-        const ctx = ensureAudio(), now = ctx.currentTime;
+        const ctx = ensureAudio(true);
+        if (ctx.state !== 'running') return;
+        const now = ctx.currentTime;
         const notes = kind === 'rankup' ? [523.25, 659.25, 783.99, 1046.5] : kind === 'done' ? [880, 659.25, 880] : [620];
         notes.forEach((freq, i) => {
           const osc = ctx.createOscillator(), gain = ctx.createGain();
@@ -1161,15 +1017,16 @@
     function playTick() {
       if (!soundEnabled || !tickEnabled) return;
       try {
-        const ctx = ensureAudio(), now = ctx.currentTime, isTick = (tickStep % 2) === 0;
-        const peak = isTick ? 0.065 : 0.048;
+        const ctx = ensureAudio(true);
+        if (ctx.state !== 'running') return;
+        const now = ctx.currentTime, isTick = (tickStep % 2) === 0;
         tickStep += 1;
         const osc = ctx.createOscillator(), gain = ctx.createGain();
         osc.type = 'triangle';
         osc.frequency.setValueAtTime(isTick ? 1150 : 880, now);
         osc.frequency.exponentialRampToValueAtTime(isTick ? 420 : 320, now + 0.035);
         gain.gain.setValueAtTime(0.001, now);
-        gain.gain.exponentialRampToValueAtTime(peak, now + 0.004);
+        gain.gain.exponentialRampToValueAtTime(isTick ? 0.065 : 0.048, now + 0.004);
         gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.045);
         osc.connect(gain); gain.connect(ctx.destination); osc.start(now); osc.stop(now + 0.05);
       } catch {}
@@ -1190,12 +1047,36 @@
     function setSelectedCombo(code) { localStorage.setItem(key('combo'), code); const combo = getSelectedCombo(); if (!combo.subjects.includes(activeSubjectId)) activeSubjectId = combo.subjects[0]; loadDraftForSubject(activeSubjectId); }
     function getComboTarget() { const raw = Number(localStorage.getItem(key('combo_target'))); return Number.isFinite(raw) && raw > 0 ? Math.max(0, Math.min(450, raw)) : 360; }
     function setComboTarget(val) { localStorage.setItem(key('combo_target'), String(Math.max(0, Math.min(450, Number(val) || 0)))); }
-    function getGoals() { try { return JSON.parse(localStorage.getItem(key('goals')) || '{}'); } catch { return {}; } }
-    function getScores() { try { return JSON.parse(localStorage.getItem(key('scores')) || '[]'); } catch { return []; } }
-    function getChats() { try { const o = JSON.parse(localStorage.getItem(CHAT_KEY) || '{}'); return Array.isArray(o) ? o : o; } catch { return {}; } }
+    function getGoals() { try { const o = JSON.parse(localStorage.getItem(key('goals')) || '{}'); return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; } catch { return {}; } }
+    function getScores() { try { const arr = JSON.parse(localStorage.getItem(key('scores')) || '[]'); return Array.isArray(arr) ? arr : []; } catch { return []; } }
+    function getChats() { try { const o = JSON.parse(localStorage.getItem(CHAT_KEY) || '{}'); return (o && typeof o === 'object') ? o : {}; } catch { return {}; } }
     function getRoomChats(room) { const o = getChats(); if (Array.isArray(o)) return room === 'CHUNG' ? o : []; return Array.isArray(o[room]) ? o[room] : []; }
     function appendRoomChat(room, msg) { const raw = getChats(); const map = Array.isArray(raw) ? { CHUNG: raw } : { ...raw }; map[room] = [...(map[room] || []), msg].slice(-60); localStorage.setItem(CHAT_KEY, JSON.stringify(map)); }
-    function getCheckins() { try { return JSON.parse(localStorage.getItem(key('checkins')) || '[]'); } catch { return []; } }
+    function getCheckins() { try { const arr = JSON.parse(localStorage.getItem(key('checkins')) || '[]'); return Array.isArray(arr) ? arr : []; } catch { return []; } }
+    function getLastCheckinTs() {
+      const ts = Math.max(0, Number(localStorage.getItem(key('checkin_last_ts')) || 0));
+      if (ts > 0) return ts;
+      const list = getCheckins();
+      if (list.includes(todayKey())) {
+        const now = new Date();
+        const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+        localStorage.setItem(key('checkin_last_ts'), String(startOfToday));
+        return startOfToday;
+      }
+      return 0;
+    }
+    function getCheckinRemainingMs() {
+      const lastTs = getLastCheckinTs();
+      if (!lastTs) return 0;
+      return Math.max(0, CHECKIN_COOLDOWN_MS - (Date.now() - lastTs));
+    }
+    function formatDurationHms(ms) {
+      const totalSec = Math.max(0, Math.ceil(ms / 1000));
+      const h = Math.floor(totalSec / 3600);
+      const m = Math.floor((totalSec % 3600) / 60);
+      const s = totalSec % 60;
+      return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
     function getExp() { return Math.max(0, Number(localStorage.getItem(key('exp')) || 0)); }
     function getFocusMins() { return Math.max(0, Number(localStorage.getItem(key('focus_mins')) || 0)); }
     function getTodayFocusMins() { try { const o = JSON.parse(localStorage.getItem(key('daily_focus')) || '{}'); return Number(o[todayKey()] || 0); } catch { return 0; } }
@@ -1227,7 +1108,7 @@
     }
 
     function renderQuests() {
-      const checked = getCheckins().includes(todayKey()), todayMins = getTodayFocusMins(), todayQuiz = getTodayQuizCount(), claimed = getClaimedQuests();
+      const checked = getCheckinRemainingMs() > 0 || getCheckins().includes(todayKey()), todayMins = getTodayFocusMins(), todayQuiz = getTodayQuizCount(), claimed = getClaimedQuests();
       const quests = [
         { id: 'checkin', title: '🔴 Điểm danh hằng ngày', sub: checked ? 'Đã điểm danh hôm nay' : 'Chưa điểm danh', exp: 50, ready: checked },
         { id: 'focus15', title: 'Học tập trung 15 phút', sub: `${Math.min(15, todayMins)}/15 phút hôm nay`, exp: 60, ready: todayMins >= 15 },
@@ -1241,19 +1122,24 @@
     }
 
     function renderGamify() {
-      const list = Array.from(new Set(getCheckins())).sort(), today = todayKey(), done = list.includes(today);
-      let streak = 0; const cur = new Date(); if (!done) cur.setDate(cur.getDate() - 1);
+      const list = Array.from(new Set(getCheckins())).sort(), today = todayKey();
+      const remainMs = getCheckinRemainingMs();
+      const done = remainMs > 0;
+      let streak = 0; const cur = new Date(); if (!list.includes(today)) cur.setDate(cur.getDate() - 1);
       while (true) { const k = `${cur.getFullYear()}-${String(cur.getMonth() + 1).padStart(2, '0')}-${String(cur.getDate()).padStart(2, '0')}`; if (list.includes(k)) { streak += 1; cur.setDate(cur.getDate() - 1); } else break; }
       const exp = getExp(), idx = getRankIdx(exp), nextIdx = Math.min(RANKS.length - 1, idx + 1);
       const base = reqRankExp(idx), target = reqRankExp(nextIdx);
       const pct = idx === nextIdx ? 100 : Math.max(0, Math.min(100, Math.round(((exp - base) / Math.max(1, target - base)) * 100)));
       document.getElementById('topbar-lv').textContent = `#${String(idx + 1).padStart(2, '0')} ${RANKS[idx].split(' ').pop()}`;
-      document.getElementById('checkin-title').textContent = done ? 'Đã điểm danh hôm nay!' : 'Điểm danh hôm nay';
+      document.getElementById('checkin-title').textContent = done ? 'Đã điểm danh (khóa 24h)!' : 'Điểm danh hôm nay';
       document.getElementById('checkin-sub').textContent = `Chuỗi: ${streak} ngày • Tổng: ${list.length} ngày • Tổng EXP: ${exp}`;
       document.getElementById('xp-level-label').textContent = `Hạng: ${String(idx + 1).padStart(2, '0')} ${RANKS[idx]}`;
       document.getElementById('xp-progress-text').textContent = idx === nextIdx ? `${exp} EXP (MAX)` : `${exp} / ${target} EXP`;
       document.getElementById('xp-fill').style.width = `${pct}%`;
-      const btn = document.getElementById('btn-checkin'); btn.textContent = done ? '✓ Đã điểm danh' : 'Điểm danh (+50 EXP)'; btn.classList.toggle('done', done); btn.disabled = done;
+      const btn = document.getElementById('btn-checkin');
+      btn.textContent = done ? `✓ Đã điểm danh (${formatDurationHms(remainMs)})` : 'Điểm danh (+50 EXP)';
+      btn.classList.toggle('done', done);
+      btn.disabled = done;
       const scores = getScores(), badges = ['Tân binh'];
       if (streak >= 3) badges.push('Giữ nhịp 3 ngày'); if (streak >= 7) badges.push('Chiến binh 7 ngày'); if (scores.length >= 1) badges.push('Hoàn thành đề đầu tiên'); if (idx >= 5) badges.push('Kim Cương+');
       document.getElementById('badges-row').innerHTML = badges.map(b => `<span class="badge-chip">★ ${b}</span>`).join('');
@@ -1274,8 +1160,51 @@
         return { type: 'short', tag: 'Trả lời ngắn', q: `Câu ${i + 1} (${subjectName}): Nhập đáp án ngắn (mẫu: V${i + 1}).`, explain: `Đáp án mẫu là V${i + 1} (không phân biệt hoa/thường).`, ans: `v${i + 1}` };
       });
     }
+
+    function getCustomExams(subjId = activeSubjectId) {
+      try {
+        const raw = JSON.parse(localStorage.getItem(key(`exams_${subjId}`)) || '[]');
+        return Array.isArray(raw) ? raw : [];
+      } catch { return []; }
+    }
+    function saveCustomExams(subjId, packs) {
+      localStorage.setItem(key(`exams_${subjId}`), JSON.stringify(packs.slice(0, 15)));
+    }
+    function getSelectedExamId(subjId = activeSubjectId) {
+      return localStorage.getItem(key(`exam_selected_${subjId}`)) || 'sample';
+    }
+    function getActiveExamQuestions(subjectName) {
+      const selId = getSelectedExamId(activeSubjectId);
+      if (selId === 'builtin') return buildQuestions(subjectName);
+      const pack = selId === 'sample'
+        ? EXAM_SAMPLE_PACK
+        : getCustomExams(activeSubjectId).find(p => p.id === selId);
+      const list = Array.isArray(pack?.questions) ? pack.questions.filter(q => q && q.type && q.q) : [];
+      if (!list.length) return buildQuestions(subjectName);
+      return list.map((q, i) => ({
+        tag: q.tag || (q.type === 'tf4' ? 'Đúng / Sai (4 ý)' : q.type === 'match' ? 'Ghép cột' : q.type === 'short' ? 'Trả lời ngắn' : 'Trắc nghiệm 4 lựa chọn'),
+        explain: q.explain || 'Đã áp dụng đáp án từ bộ đề JSON.',
+        ...q,
+        q: q.q.startsWith('Câu ') ? q.q : `Câu ${i + 1}: ${q.q}`
+      }));
+    }
+    function renderExamPackSelect() {
+      const sel = document.getElementById('exam-pack-select');
+      const delBtn = document.getElementById('btn-delete-exam');
+      if (!sel) return;
+      const custom = getCustomExams(activeSubjectId);
+      const currentId = getSelectedExamId(activeSubjectId);
+      const options = [
+        { id: 'sample', label: `Đề mẫu JSON (${EXAM_SAMPLE_PACK.questions.length} câu)` },
+        ...custom.map(p => ({ id: p.id, label: `JSON: ${p.title} (${p.questions.length} câu)` })),
+        { id: 'builtin', label: 'Câu hỏi ảo dự phòng (25 câu)' }
+      ];
+      sel.innerHTML = options.map(o => `<option value="${escapeHtml(o.id)}" ${o.id === currentId ? 'selected' : ''}>${escapeHtml(o.label)}</option>`).join('');
+      if (delBtn) delBtn.disabled = !custom.some(p => p.id === currentId);
+    }
+
     function isAnswered(q, val) { if (q.type === 'tf4') { const o = val && typeof val === 'object' ? val : {}; return q.items.every(it => typeof o[it.k] === 'boolean'); } if (q.type === 'match' || q.type === 'short') return String(val ?? '').trim().length > 0; return val !== undefined; }
-    function scoreQuestion(q, val) { if (q.type === 'tf4') { const o = val && typeof val === 'object' ? val : {}; return q.items.reduce((s, it) => s + (o[it.k] === it.ans ? 0.25 : 0), 0); } if (q.type === 'match') return String(val ?? '') === q.ans ? 1 : 0; if (q.type === 'short') return String(val ?? '').trim().toLowerCase() === q.ans ? 1 : 0; return val === q.ans ? 1 : 0; }
+    function scoreQuestion(q, val) { if (q.type === 'tf4') { const o = val && typeof val === 'object' ? val : {}; return q.items.reduce((s, it) => s + (o[it.k] === it.ans ? 0.25 : 0), 0); } if (q.type === 'match') return String(val ?? '') === q.ans ? 1 : 0; if (q.type === 'short') return String(val ?? '').trim().toLowerCase() === String(q.ans ?? '').trim().toLowerCase() ? 1 : 0; return val === q.ans ? 1 : 0; }
 
     function switchPage(page) {
       document.querySelectorAll('.page').forEach(el => el.classList.toggle('active', el.id === `page-${page}`));
@@ -1334,8 +1263,18 @@
     function renderBreakdown(questions) {
       const box = document.getElementById('breakdown-box');
       if (!graded) { box.style.display = 'none'; box.innerHTML = ''; return; }
-      const stats = { tf4: { label: 'Đúng/Sai (9 câu)', pts: 0, max: 9 }, mcq: { label: 'Trắc nghiệm (6 câu)', pts: 0, max: 6 }, match: { label: 'Ghép cột (5 câu)', pts: 0, max: 5 }, short: { label: 'Trả lời ngắn (5 câu)', pts: 0, max: 5 } };
-      questions.forEach((q, i) => { if (stats[q.type]) stats[q.type].pts += scoreQuestion(q, answers[i]); });
+      const stats = {
+        tf4: { label: 'Đúng/Sai', pts: 0, max: 0 },
+        mcq: { label: 'Trắc nghiệm', pts: 0, max: 0 },
+        match: { label: 'Ghép cột', pts: 0, max: 0 },
+        short: { label: 'Trả lời ngắn', pts: 0, max: 0 }
+      };
+      questions.forEach((q, i) => {
+        if (stats[q.type]) {
+          stats[q.type].pts += scoreQuestion(q, answers[i]);
+          stats[q.type].max += 1;
+        }
+      });
       box.style.display = 'block';
       box.innerHTML = `<div style="font-weight:800; font-size:14px; color:var(--strong);">Thống kê theo dạng câu</div><div class="breakdown-grid mono">${Object.values(stats).map(s => `<div class="breakdown-cell"><strong>${s.pts.toFixed(2)} / ${s.max}</strong><span>${s.label}</span></div>`).join('')}</div>`;
     }
@@ -1346,8 +1285,9 @@
       document.getElementById('practice-title').textContent = `25 Câu • ${subjName} (${combo.code})`;
       document.getElementById('practice-chips').innerHTML = combo.subjects.map(id => `<button class="chip ${id === activeSubjectId ? 'active' : ''}" type="button" data-chip="${id}">${escapeHtml(SUBJECT_LABELS[id])}</button>`).join('');
       document.querySelectorAll('[data-chip]').forEach(ch => ch.addEventListener('click', () => { activeSubjectId = ch.dataset.chip; stopTimer('Bắt đầu'); loadDraftForSubject(activeSubjectId); paintTimer(); renderPractice(); }));
-      const questions = buildQuestions(subjName);
-      document.getElementById('quiz-progress').textContent = `Đã làm: ${questions.reduce((a, q, i) => a + (isAnswered(q, answers[i]) ? 1 : 0), 0)}/25`;
+      renderExamPackSelect();
+      const questions = getActiveExamQuestions(subjName);
+      document.getElementById('quiz-progress').textContent = `Đã làm: ${questions.reduce((a, q, i) => a + (isAnswered(q, answers[i]) ? 1 : 0), 0)}/${questions.length}`;
       document.getElementById('draft-status').textContent = graded ? 'Đã chấm' : 'Nháp tự lưu'; paintTimer();
       document.getElementById('q-nav').innerHTML = questions.map((q, i) => `<button class="${['q-nav-btn', 'mono', isAnswered(q, answers[i]) ? 'done' : '', flags[i] ? 'flag' : ''].filter(Boolean).join(' ')}" type="button" data-jump="${i}">${i + 1}</button>`).join('');
       document.querySelectorAll('[data-jump]').forEach(btn => btn.addEventListener('click', () => document.getElementById(`q-card-${btn.dataset.jump}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })));
@@ -1363,18 +1303,19 @@
       document.querySelectorAll('[data-tfq]').forEach(b => b.addEventListener('click', () => { if (graded) return; const i = Number(b.dataset.tfq); const cur = answers[i] && typeof answers[i] === 'object' ? { ...answers[i] } : {}; cur[b.dataset.tfk] = b.dataset.tfv === '1'; answers[i] = cur; saveDraftForSubject(activeSubjectId); renderPractice(); }));
       document.querySelectorAll('[data-q]').forEach(b => b.addEventListener('click', () => { if (graded) return; answers[Number(b.dataset.q)] = Number(b.dataset.o); saveDraftForSubject(activeSubjectId); renderPractice(); }));
       document.querySelectorAll('[data-match]').forEach(s => s.addEventListener('change', () => { if (graded) return; answers[Number(s.dataset.match)] = s.value; saveDraftForSubject(activeSubjectId); renderPractice(); }));
-      document.querySelectorAll('[data-short]').forEach(i => i.addEventListener('input', () => { if (graded) return; answers[Number(i.dataset.short)] = i.value; saveDraftForSubject(activeSubjectId); }));
+      document.querySelectorAll('[data-short]').forEach(i => i.addEventListener('input', () => { if (graded) return; answers[Number(i.dataset.short)] = i.value; saveDraftForSubject(activeSubjectId); renderPractice(); }));
       renderBreakdown(questions);
     }
 
     function submitQuiz(auto = false) {
       if (graded) return; stopTimer(auto ? 'Hết giờ' : 'Đã nộp');
-      const combo = getSelectedCombo(), subjName = SUBJECT_LABELS[activeSubjectId] || 'Môn học', room = getRoomCode(), questions = buildQuestions(subjName);
-      const points = questions.reduce((sum, q, i) => sum + scoreQuestion(q, answers[i]), 0), score150 = Math.round((points / 25) * 150);
+      const combo = getSelectedCombo(), subjName = SUBJECT_LABELS[activeSubjectId] || 'Môn học', room = getRoomCode(), questions = getActiveExamQuestions(subjName);
+      const totalQ = Math.max(1, questions.length);
+      const points = questions.reduce((sum, q, i) => sum + scoreQuestion(q, answers[i]), 0), score150 = Math.round((points / totalQ) * 150);
       graded = true; saveDraftForSubject(activeSubjectId); renderPractice(); incTodayQuizCount();
-      document.getElementById('quiz-score').textContent = `${auto ? 'Hết giờ • ' : ''}Điểm: ${points.toFixed(2)}/25 • Quy đổi: ${score150}/150`;
-      localStorage.setItem(key('scores'), JSON.stringify([{ subject: `${subjName} (${combo.code})`, room, points, score150 }, ...getScores()].slice(0, 20)));
-      renderSubjects(); addExp(Math.max(20, Math.round(points * 4)), `Nộp bài ${subjName}`);
+      document.getElementById('quiz-score').textContent = `${auto ? 'Hết giờ • ' : ''}Điểm: ${points.toFixed(2)}/${totalQ} • Quy đổi: ${score150}/150`;
+      localStorage.setItem(key('scores'), JSON.stringify([{ subject: `${subjName} (${combo.code})`, room, points, totalQ, score150 }, ...getScores()].slice(0, 20)));
+      renderSubjects(); addExp(Math.max(20, Math.round((points / totalQ) * 100)), `Nộp bài ${subjName}`);
     }
 
     let focusMode = 'countdown', focusDurationSec = 25 * 60, focusLeftSec = focusDurationSec, focusElapsedSec = 0, focusTimer = null;
@@ -1397,214 +1338,30 @@
     function stopFocus(label, bonus = 0) { clearInterval(focusTimer); focusTimer = null; commitFocusMinutes(bonus); if (label) document.getElementById('focus-state').textContent = label; paintFocus(); }
     function setFocusMode(nextMode) { stopFocus('SẴN SÀNG'); focusMode = nextMode; playTone('click'); document.getElementById('mode-countdown').classList.toggle('active', focusMode === 'countdown'); document.getElementById('mode-stopwatch').classList.toggle('active', focusMode === 'stopwatch'); document.getElementById('countdown-presets').style.display = focusMode === 'countdown' ? 'flex' : 'none'; focusLeftSec = focusDurationSec; focusElapsedSec = 0; paintFocus(); }
 
-    function buildPreviewHtml(record, slot = 'card', large = false) {
-      const url = getFileObjectUrl(record, slot);
-      if (record.kind === 'image') return `<img src="${escapeHtml(url)}" alt="${escapeHtml(record.name)}" />`;
-      if (record.kind === 'pdf') return `<iframe src="${escapeHtml(url)}" title="${escapeHtml(record.name)}"></iframe>`;
-      if (record.kind === 'media') {
-        if ((record.type || '').startsWith('audio/') || /\.(mp3|wav|m4a|ogg)$/.test(record.name.toLowerCase())) {
-          return `<audio controls src="${escapeHtml(url)}"></audio>`;
-        }
-        return `<video controls src="${escapeHtml(url)}"></video>`;
-      }
-      if (record.kind === 'text' && typeof record.textPreview === 'string') {
-        return `<pre>${escapeHtml(large ? record.textPreview : record.textPreview.slice(0, 600))}</pre>`;
-      }
-      return `<div style="padding:14px; text-align:center; color:var(--muted); font-size:12.5px;">Định dạng này không xem nhúng trực tiếp được — bấm <strong>Mở tab mới</strong> hoặc <strong>Tải về</strong>.</div>`;
-    }
-
-    function openFileViewer(id) {
-      const record = vaultItems.get(id);
-      if (!record) return;
-      if (viewerFileId && viewerFileId !== id) {
-        const prevUrl = activeObjectUrls.get(`viewer:${viewerFileId}`);
-        if (prevUrl) { URL.revokeObjectURL(prevUrl); activeObjectUrls.delete(`viewer:${viewerFileId}`); }
-      }
-      viewerFileId = id;
-      activePreviewId = id;
-      const url = getFileObjectUrl(record, 'viewer');
-      document.getElementById('viewer-title').textContent = record.name;
-      document.getElementById('viewer-meta').textContent = `${formatBytes(record.size)} • ${record.type || 'file'} • ${record.uploadedAt}`;
-      const newTab = document.getElementById('viewer-newtab');
-      const dl = document.getElementById('viewer-download');
-      newTab.href = url;
-      dl.href = url;
-      dl.download = record.name;
-      document.getElementById('viewer-body').innerHTML = buildPreviewHtml(record, 'viewer', true);
-      viewerModal.classList.add('open');
-      renderUploadedFiles();
-    }
-
-    function closeFileViewer() {
-      viewerModal.classList.remove('open');
-      if (viewerFileId) {
-        const prevUrl = activeObjectUrls.get(`viewer:${viewerFileId}`);
-        if (prevUrl) { URL.revokeObjectURL(prevUrl); activeObjectUrls.delete(`viewer:${viewerFileId}`); }
-        viewerFileId = null;
-      }
-    }
-
-    function renderPreviewStage() {
-      const stage = document.getElementById('file-preview-stage');
-      if (!stage) return;
-      const record = activePreviewId ? vaultItems.get(activePreviewId) : null;
-      if (!record) {
-        revokeScopeUrls('stage:');
-        stage.style.display = 'none';
-        stage.innerHTML = '';
-        return;
-      }
-      for (const k of Array.from(activeObjectUrls.keys())) {
-        if (k.startsWith('stage:') && k !== `stage:${record.id}`) {
-          URL.revokeObjectURL(activeObjectUrls.get(k));
-          activeObjectUrls.delete(k);
-        }
-      }
-      const dlUrl = getFileObjectUrl(record, 'stage');
-      stage.style.display = 'block';
-      stage.innerHTML = `
-        <div class="section-head" style="margin-bottom:6px;">
-          <div>
-            <div style="font-weight:900; font-size:15px; color:var(--strong);">👁️ Đang mở: ${escapeHtml(record.name)}</div>
-            <div class="mono" style="font-size:11.5px; color:var(--muted);">${escapeHtml(formatBytes(record.size))} • ${escapeHtml(record.type || 'file')} • Lưu lúc ${escapeHtml(record.uploadedAt)}</div>
-          </div>
-          <div class="file-actions">
-            <button class="btn btn-primary" type="button" data-zoom-file="${escapeHtml(record.id)}">Toàn màn hình</button>
-            <a class="btn btn-soft" href="${escapeHtml(dlUrl)}" download="${escapeHtml(record.name)}" style="text-decoration:none;">Tải về</a>
-          </div>
-        </div>
-        <div class="preview-stage-body">${buildPreviewHtml(record, 'stage', true)}</div>
-      `;
-      stage.querySelector('[data-zoom-file]')?.addEventListener('click', () => openFileViewer(record.id));
-    }
-
     function renderUploadedFiles() {
-      const box = document.getElementById('uploaded-file-list');
-      const statsPill = document.getElementById('vault-stats-pill');
-      if (!box) return;
-      const allItems = Array.from(vaultItems.values());
-      const totalBytes = allItems.reduce((s, x) => s + x.size, 0);
-      if (statsPill) statsPill.textContent = `${allItems.length} file • ${formatBytes(totalBytes)}`;
-
-      if (activePreviewId && !vaultItems.has(activePreviewId)) activePreviewId = allItems[0]?.id || null;
-      if (!activePreviewId && allItems.length) activePreviewId = allItems[0].id;
-
-      const filtered = activeFileFilter === 'all' ? allItems : allItems.filter(f => f.kind === activeFileFilter);
-      if (!filtered.length) {
-        revokeScopeUrls('card:');
-        box.innerHTML = `<div style="grid-column:1/-1; color:var(--muted); font-size:13px;">${allItems.length ? 'Không có file nào thuộc bộ lọc này.' : 'Chưa có file nào được lưu. Tải file ở khung phía trên — hệ thống sẽ lưu vào IndexedDB và mở xem trực tiếp tại đây.'}</div>`;
-        renderPreviewStage();
-        return;
-      }
-
-      const keepIds = new Set(filtered.map(f => f.id));
-      for (const [k, url] of activeObjectUrls.entries()) {
-        if (k.startsWith('card:')) {
-          const id = k.slice(5);
-          if (!keepIds.has(id)) { URL.revokeObjectURL(url); activeObjectUrls.delete(k); }
-        }
-      }
-
-      box.innerHTML = filtered.map(f => {
-        const dlUrl = getFileObjectUrl(f, 'card');
-        return `
-          <div class="file-card ${f.id === activePreviewId ? 'active-preview' : ''}">
-            <div class="file-thumb">${buildPreviewHtml(f, 'card', false)}</div>
-            <div style="min-width:0;">
-              <div style="font-weight:800; font-size:13.5px; color:var(--strong); word-break:break-word;">${escapeHtml(f.name)}</div>
-              <div class="mono" style="font-size:11.5px; color:var(--muted);">${escapeHtml(formatBytes(f.size))} • ${escapeHtml(f.kind.toUpperCase())} • ${escapeHtml(f.uploadedAt)}</div>
-            </div>
-            <div class="file-actions">
-              <button class="btn btn-primary" type="button" data-view-file="${escapeHtml(f.id)}">Mở ngay</button>
-              <button class="btn btn-soft" type="button" data-zoom-file="${escapeHtml(f.id)}">Toàn màn hình</button>
-              <a class="btn btn-green" href="${escapeHtml(dlUrl)}" download="${escapeHtml(f.name)}" style="text-decoration:none;">Tải về</a>
-              <button class="btn btn-danger" type="button" data-del-file="${escapeHtml(f.id)}">Xóa</button>
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      box.querySelectorAll('[data-view-file]').forEach(btn => btn.addEventListener('click', () => {
-        activePreviewId = btn.dataset.viewFile;
-        renderUploadedFiles();
-        document.getElementById('file-preview-stage')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }));
-      box.querySelectorAll('[data-zoom-file]').forEach(btn => btn.addEventListener('click', () => openFileViewer(btn.dataset.zoomFile)));
-      box.querySelectorAll('[data-del-file]').forEach(btn => btn.addEventListener('click', async () => {
-        const id = btn.dataset.delFile;
-        const cur = vaultItems.get(id);
-        vaultItems.delete(id);
-        releaseFileObjectUrl(id);
-        if (activePreviewId === id) activePreviewId = null;
-        if (viewerModal.classList.contains('open') && viewerFileId === id) closeFileViewer();
-        try { await idbDeleteFile(id); } catch {}
-        renderUploadedFiles();
-        showToast(`Đã xóa "${cur?.name || 'file'}"`);
-      }));
-      renderPreviewStage();
+      const box = document.getElementById('uploaded-file-list'); if (!box) return;
+      const items = Array.from(sessionFiles.values());
+      if (!items.length) { box.innerHTML = `<div style="color:var(--muted); font-size:13px;">Chưa có file nào được tải lên trong phiên này.</div>`; return; }
+      box.innerHTML = items.map(f => `<div class="file-row"><div style="min-width:0;"><div style="font-weight:800; font-size:13.5px; color:var(--strong); word-break:break-word;">${escapeHtml(f.name)}</div><div class="mono" style="font-size:11.5px; color:var(--muted);">${escapeHtml(formatBytes(f.size))} • ${escapeHtml(f.type || 'file')} • ${escapeHtml(f.uploadedAt)}</div></div><div style="display:flex; gap:6px;"><a class="btn btn-soft" href="${f.url}" download="${escapeHtml(f.name)}" style="text-decoration:none;">Tải về</a><button class="btn btn-danger" type="button" data-del-file="${escapeHtml(f.id)}">Xóa</button></div></div>`).join('');
+      box.querySelectorAll('[data-del-file]').forEach(btn => btn.addEventListener('click', () => { const id = btn.dataset.delFile, cur = sessionFiles.get(id); if (cur?.url) URL.revokeObjectURL(cur.url); sessionFiles.delete(id); renderUploadedFiles(); showToast('Đã xóa file khỏi phiên'); }));
     }
 
-    async function handleUserFilesUpload(fileList) {
-      const files = Array.from(fileList || []);
-      if (!files.length) return;
+    function handleUserFileUpload(file) {
+      if (!file) return;
       const progWrap = document.getElementById('upload-progress'), progBar = document.getElementById('upload-progress-bar'), statusEl = document.getElementById('upload-status');
-      const owner = ownerScope();
-      let accepted = 0, rejected = 0;
-
-      progWrap.style.display = 'block';
-      progBar.style.width = '15%';
-
-      for (let i = 0; i < files.length; i++) {
-        const file = files[i];
-        if (file.size > MAX_FILE_BYTES) {
-          rejected += 1;
-          statusEl.textContent = `Từ chối "${file.name}" (${formatBytes(file.size)}) vượt quá giới hạn 5 GB (Điều 11).`;
-          showToast(`File "${file.name}" vượt quá 5 GB!`);
-          continue;
-        }
-        const kind = detectKind(file);
-        let textPreview = null;
-        if (kind === 'text' && file.size <= 512 * 1024) {
-          try { textPreview = await file.text(); } catch {}
-        }
-        const id = `${owner}_${Date.now()}_${i}_${Math.random().toString(36).slice(2, 7)}`;
-        const record = {
-          id,
-          ownerKey: owner,
-          name: file.name,
-          size: file.size,
-          type: file.type,
-          kind,
-          createdAt: Date.now() + i,
-          uploadedAt: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }),
-          textPreview,
-          blob: file
-        };
-        try {
-          await idbPutFile(record);
-          vaultItems.set(id, record);
-          activePreviewId = id;
-          accepted += 1;
-        } catch (err) {
-          rejected += 1;
-          statusEl.textContent = `Lỗi lưu "${file.name}" vào IndexedDB (có thể thiếu dung lượng ổ đĩa): ${err?.message || err}`;
-          showToast('Không đủ dung lượng lưu file trên máy');
-        }
-        progBar.style.width = `${Math.round(((i + 1) / files.length) * 100)}%`;
-      }
-
-      if (accepted > 0) {
-        statusEl.textContent = `Đã lưu ${accepted} file vào Kho IndexedDB${rejected ? ` (từ chối/lỗi ${rejected} file)` : ''} — mở xem trực tiếp ngay bên dưới.`;
-        renderUploadedFiles();
-        showToast(`Đã lưu ${accepted} file (mở được ngay)`);
-      } else if (rejected > 0) {
-        progWrap.style.display = 'none';
-      }
+      if (file.size > MAX_FILE_BYTES) { progWrap.style.display = 'none'; statusEl.textContent = `Từ chối: "${file.name}" (${formatBytes(file.size)}) vượt quá giới hạn 1 GB (Điều 11).`; showToast('File vượt quá giới hạn 1 GB!'); return; }
+      progWrap.style.display = 'block'; progBar.style.width = '35%'; statusEl.textContent = `Đang tiếp nhận "${file.name}" (${formatBytes(file.size)})...`;
+      requestAnimationFrame(() => {
+        const id = `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`, url = URL.createObjectURL(file);
+        sessionFiles.set(id, { id, name: file.name, size: file.size, type: file.type, url, uploadedAt: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) });
+        progBar.style.width = '100%'; statusEl.textContent = `Đã tải lên: "${file.name}" (${formatBytes(file.size)}) — hợp lệ dưới 1 GB.`;
+        renderUploadedFiles(); showToast('Đã tải file lên (hợp lệ <= 1 GB)');
+      });
     }
 
     function renderRoomStatus() { const room = getRoomCode(); document.getElementById('room-input').value = room === 'CHUNG' ? '' : room; document.getElementById('room-status').textContent = `Đang ở phòng: ${room}`; }
     function renderChat() { const room = getRoomCode(); document.getElementById('chat-room-pill').textContent = `Phòng: ${room}`; const box = document.getElementById('chat-messages'), list = getRoomChats(room); if (!list.length) { box.innerHTML = `<div style="color:var(--muted); font-size:13px;">Chưa có tin nhắn trong phòng ${escapeHtml(room)}.</div>`; return; } box.innerHTML = list.map(m => `<div class="chat-msg"><div class="chat-meta">${escapeHtml(m.sender)} • ${escapeHtml(m.time)}</div><div style="font-size:14px;">${escapeHtml(m.text)}</div></div>`).join(''); box.scrollTop = box.scrollHeight; }
-    function renderProfile() { const combo = getSelectedCombo(), name = currentUser?.user_metadata?.full_name || currentUser?.email || 'Học viên'; document.getElementById('profile-name').textContent = name; document.getElementById('profile-email').textContent = currentUser?.email || (isGuestSession ? 'Chế độ khách (chỉ lưu máy)' : ''); document.getElementById('profile-combo').textContent = `Tổ hợp: ${combo.code} (${combo.subjects.map(id => SUBJECT_LABELS[id]).join(' • ')}) • Mục tiêu ${getComboTarget()}/450 • Phòng ${getRoomCode()}`; renderGamify(); const scores = getScores(), box = document.getElementById('history-list'); if (!scores.length) { box.textContent = 'Chưa có bài nộp.'; return; } box.innerHTML = scores.map(s => `<div style="display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid var(--border); color:var(--text);"><span><strong>${escapeHtml(s.subject)}</strong> <span class="mono" style="font-size:11px; color:var(--cyan);">[${escapeHtml(s.room || 'CHUNG')}]</span> (${Number(s.points ?? s.correct ?? 0).toFixed(2)}/25)</span><strong>${s.score150}/150</strong></div>`).join(''); }
+    function renderProfile() { const combo = getSelectedCombo(), name = currentUser?.user_metadata?.full_name || currentUser?.email || 'Học viên'; document.getElementById('profile-name').textContent = name; document.getElementById('profile-email').textContent = currentUser?.email || ''; document.getElementById('profile-combo').textContent = `Tổ hợp: ${combo.code} (${combo.subjects.map(id => SUBJECT_LABELS[id]).join(' • ')}) • Mục tiêu ${getComboTarget()}/450 • Phòng ${getRoomCode()}`; renderGamify(); const scores = getScores(), box = document.getElementById('history-list'); if (!scores.length) { box.textContent = 'Chưa có bài nộp.'; return; } box.innerHTML = scores.map(s => `<div style="display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid var(--border); color:var(--text);"><span><strong>${escapeHtml(s.subject)}</strong> <span class="mono" style="font-size:11px; color:var(--cyan);">[${escapeHtml(s.room || 'CHUNG')}]</span> (${Number(s.points ?? s.correct ?? 0).toFixed(2)}/${Number(s.totalQ ?? 25)})</span><strong>${s.score150}/150</strong></div>`).join(''); }
 
     function exportBackupJson() {
       const prefix = key(''), data = { exportedAt: new Date().toISOString(), userId: currentUser?.id || 'guest', entries: {} };
@@ -1627,65 +1384,23 @@
     }
 
     function renderSession(session) {
-      const prevOwner = currentUser?.id || 'guest';
       if (session?.user) {
-        isGuestSession = false;
-        localStorage.removeItem(GUEST_KEY);
         currentUser = session.user; loadDraftForSubject(activeSubjectId);
         document.getElementById('hero-title').textContent = `Xin chào, ${(currentUser.user_metadata?.full_name || 'Học viên').split(' ').slice(-1)[0]}`;
         authView.style.display = 'none'; appShell.style.display = 'block';
-        renderGamify(); renderQuests(); renderSubjects(); renderGoals(); renderRoomStatus(); renderPractice(); paintFocus(); renderChat(); renderProfile();
-        if (prevOwner !== currentUser.id || vaultItems.size === 0) loadVaultForCurrentOwner();
-      } else if (isGuestSession) {
-        currentUser = { id: 'guest', email: 'guest@local', user_metadata: { full_name: 'Học viên (Khách)' } };
-        loadDraftForSubject(activeSubjectId);
-        document.getElementById('hero-title').textContent = 'Xin chào, Khách';
-        authView.style.display = 'none'; appShell.style.display = 'block';
-        renderGamify(); renderQuests(); renderSubjects(); renderGoals(); renderRoomStatus(); renderPractice(); paintFocus(); renderChat(); renderProfile();
-        if (prevOwner !== 'guest' || vaultItems.size === 0) loadVaultForCurrentOwner();
-      } else {
-        currentUser = null; authView.style.display = 'grid'; appShell.style.display = 'none';
-        if (!authStatus.textContent.startsWith('Lỗi')) authStatus.textContent = 'Chưa đăng nhập.';
-      }
+        renderGamify(); renderQuests(); renderSubjects(); renderGoals(); renderRoomStatus(); renderPractice(); paintFocus(); renderChat(); renderUploadedFiles(); renderProfile();
+      } else { currentUser = null; authView.style.display = 'grid'; appShell.style.display = 'none'; if (!authStatus.textContent.startsWith('Lỗi')) authStatus.textContent = 'Chưa đăng nhập.'; }
     }
 
-    function readOAuthUrlError() {
-      const searchParams = new URLSearchParams(window.location.search);
-      const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
-      const rawErr = searchParams.get('error_description') || hashParams.get('error_description') || searchParams.get('error') || hashParams.get('error');
-      if (!rawErr) return '';
-      try { return decodeURIComponent(rawErr.replace(/\+/g, ' ')); } catch { return rawErr; }
-    }
-
-    window.addEventListener('beforeunload', (e) => { revokeScopeUrls(); if (timerId || focusTimer) { e.preventDefault(); e.returnValue = ''; } });
+    window.addEventListener('beforeunload', (e) => { if (timerId || focusTimer) { e.preventDefault(); e.returnValue = ''; } });
 
     const dropzone = document.getElementById('file-dropzone'), fileInput = document.getElementById('user-file-input');
     dropzone.addEventListener('click', () => fileInput.click());
     dropzone.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInput.click(); } });
     dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
     dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
-    dropzone.addEventListener('drop', (e) => { e.preventDefault(); dropzone.classList.remove('dragover'); if (e.dataTransfer?.files?.length) handleUserFilesUpload(e.dataTransfer.files); });
-    fileInput.addEventListener('change', () => { if (fileInput.files?.length) handleUserFilesUpload(fileInput.files); fileInput.value = ''; });
-
-    document.querySelectorAll('#vault-filter-chips [data-filter]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        activeFileFilter = btn.dataset.filter || 'all';
-        document.querySelectorAll('#vault-filter-chips [data-filter]').forEach(b => b.classList.toggle('active', b === btn));
-        renderUploadedFiles();
-      });
-    });
-    document.getElementById('btn-clear-files').addEventListener('click', async () => {
-      const ids = Array.from(vaultItems.keys());
-      vaultItems.clear();
-      activePreviewId = null;
-      closeFileViewer();
-      revokeScopeUrls();
-      for (const id of ids) { try { await idbDeleteFile(id); } catch {} }
-      renderUploadedFiles();
-      showToast('Đã xóa toàn bộ file trong kho');
-    });
-    document.getElementById('btn-viewer-close').addEventListener('click', closeFileViewer);
-    viewerModal.addEventListener('click', e => { if (e.target === viewerModal) closeFileViewer(); });
+    dropzone.addEventListener('drop', (e) => { e.preventDefault(); dropzone.classList.remove('dragover'); const f = e.dataTransfer?.files?.[0]; if (f) handleUserFileUpload(f); });
+    fileInput.addEventListener('change', () => { const f = fileInput.files?.[0]; if (f) handleUserFileUpload(f); fileInput.value = ''; });
 
     rulesCheck.addEventListener('change', () => { rulesAcceptBtn.disabled = !rulesCheck.checked; });
     rulesAcceptBtn.addEventListener('click', () => { localStorage.setItem(RULES_KEY, '1'); closeRulesModal(); showToast('Đã lưu xác nhận quy luật sử dụng web'); });
@@ -1705,7 +1420,31 @@
     document.getElementById('combo-select').addEventListener('change', e => { setSelectedCombo(e.target.value); renderGoals(); renderSubjects(); renderPractice(); showToast(`Đã đổi sang tổ hợp ${e.target.value}`); });
     document.getElementById('btn-jump-goals').addEventListener('click', () => switchPage('goals'));
 
-    document.getElementById('btn-checkin').addEventListener('click', () => { const t = todayKey(), l = getCheckins(); if (l.includes(t)) return; l.push(t); localStorage.setItem(key('checkins'), JSON.stringify(l)); markQuestClaimed('checkin'); playTone('rankup'); addExp(50, 'Điểm danh hôm nay'); });
+    document.getElementById('btn-checkin').addEventListener('click', () => {
+      const remainMs = getCheckinRemainingMs();
+      if (remainMs > 0) {
+        showToast(`Chưa đủ 24h! Còn ${formatDurationHms(remainMs)}`);
+        renderGamify();
+        return;
+      }
+      const nowTs = Date.now();
+      const l = getCheckins();
+      l.push(todayKey());
+      localStorage.setItem(key('checkins'), JSON.stringify(l));
+      localStorage.setItem(key('checkin_last_ts'), String(nowTs));
+      markQuestClaimed('checkin');
+      playTone('rankup');
+      addExp(50, 'Điểm danh hôm nay');
+      renderGamify();
+      renderQuests();
+    });
+
+    setInterval(() => {
+      if (appShell.style.display !== 'none' && getLastCheckinTs() > 0) {
+        renderGamify();
+      }
+    }, 1000);
+
     document.getElementById('btn-sound').addEventListener('click', () => { soundEnabled = !soundEnabled; localStorage.setItem(SOUND_KEY, soundEnabled ? 'on' : 'off'); syncSoundBtn(); if (soundEnabled) playTone('click'); showToast(soundEnabled ? 'Đã bật âm báo' : 'Đã tắt âm báo'); });
     document.getElementById('btn-tick-toggle').addEventListener('click', () => { tickEnabled = !tickEnabled; localStorage.setItem(TICK_KEY, tickEnabled ? 'on' : 'off'); syncTickBtn(); if (tickEnabled) playTick(); showToast(tickEnabled ? 'Đã bật tiếng tích tắc' : 'Đã tắt tiếng tích tắc'); });
     document.getElementById('btn-theme').addEventListener('click', () => applyTheme((document.documentElement.getAttribute('data-theme') || 'dark') === 'dark' ? 'light' : 'dark'));
@@ -1739,43 +1478,71 @@
 
     document.getElementById('btn-reset-quiz').addEventListener('click', () => { answers = {}; flags = {}; graded = false; document.getElementById('quiz-score').textContent = ''; resetTimerToSelected(); renderPractice(); });
     document.getElementById('btn-submit-quiz').addEventListener('click', () => submitQuiz(false));
+
+    document.getElementById('exam-pack-select')?.addEventListener('change', (e) => {
+      localStorage.setItem(key(`exam_selected_${activeSubjectId}`), e.target.value);
+      answers = {}; flags = {}; graded = false;
+      saveDraftForSubject(activeSubjectId);
+      renderPractice();
+    });
+    document.getElementById('btn-import-exam')?.addEventListener('click', () => {
+      document.getElementById('exam-json-input')?.click();
+    });
+    document.getElementById('exam-json-input')?.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      if (file.size > MAX_FILE_BYTES) { showToast('File vượt quá 1 GB'); e.target.value = ''; return; }
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || '{}'));
+          const qs = Array.isArray(parsed) ? parsed : parsed.questions;
+          if (!Array.isArray(qs) || !qs.length) throw new Error('Thiếu mảng questions');
+          const targetSubj = SUBJECT_LABELS[parsed.subject] ? parsed.subject : activeSubjectId;
+          const pack = {
+            id: `pack_${Date.now()}`,
+            title: String(parsed.title || file.name.replace(/\.json$/i, '')).slice(0, 80),
+            questions: qs
+          };
+          const next = [pack, ...getCustomExams(targetSubj)];
+          saveCustomExams(targetSubj, next);
+          activeSubjectId = targetSubj;
+          localStorage.setItem(key(`exam_selected_${targetSubj}`), pack.id);
+          answers = {}; flags = {}; graded = false;
+          saveDraftForSubject(targetSubj);
+          renderPractice();
+          showToast(`Đã nạp đề "${pack.title}" (${qs.length} câu)`);
+        } catch {
+          showToast('File JSON đề không đúng cấu trúc');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+    document.getElementById('btn-delete-exam')?.addEventListener('click', () => {
+      const curId = getSelectedExamId(activeSubjectId);
+      const next = getCustomExams(activeSubjectId).filter(p => p.id !== curId);
+      saveCustomExams(activeSubjectId, next);
+      localStorage.setItem(key(`exam_selected_${activeSubjectId}`), 'sample');
+      answers = {}; flags = {}; graded = false;
+      renderPractice();
+      showToast('Đã xóa bộ đề JSON đã tải');
+    });
+    document.getElementById('btn-download-exam-sample')?.addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(EXAM_SAMPLE_PACK, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'de-vsat-mau.json'; a.click();
+      URL.revokeObjectURL(url);
+    });
+
     document.getElementById('btn-join-room').addEventListener('click', () => { const code = document.getElementById('room-input').value; setRoomCode(code); renderRoomStatus(); renderSubjects(); renderChat(); showToast(`Đã vào phòng ${getRoomCode()}`); });
     document.getElementById('chat-form').addEventListener('submit', e => { e.preventDefault(); const inp = document.getElementById('chat-input'), text = inp.value.trim(); if (!text) return; const room = getRoomCode(), sender = currentUser?.user_metadata?.full_name || currentUser?.email || 'Học viên', time = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }); appendRoomChat(room, { sender, time, text }); inp.value = ''; renderChat(); });
 
-    document.getElementById('btn-google').addEventListener('click', async () => {
-      if (window.location.protocol === 'file:') {
-        authStatus.textContent = 'Lỗi: Hãy mở trang qua http://localhost hoặc domain HTTPS (không chạy file:// cho Google OAuth).';
-        return;
-      }
-      authStatus.textContent = 'Đang chuyển hướng sang Google...';
-      const redirectTo = `${window.location.origin}${window.location.pathname}`;
-      const { error } = await supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo } });
-      if (error) authStatus.textContent = `Lỗi: ${error.message}`;
-    });
+    document.getElementById('btn-google').addEventListener('click', async () => { const redirectTo = (window.location.protocol === 'http:' || window.location.protocol === 'https:') ? `${window.location.origin}${window.location.pathname}` : SUPABASE_URL; const { error } = await supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo } }); if (error) authStatus.textContent = `Lỗi: ${error.message}`; });
+    document.getElementById('btn-logout').addEventListener('click', async () => { await supabase.auth.signOut(); authView.style.display = 'grid'; appShell.style.display = 'none'; authStatus.textContent = 'Đã đăng xuất.'; });
 
-    document.getElementById('btn-guest').addEventListener('click', () => {
-      isGuestSession = true;
-      localStorage.setItem(GUEST_KEY, '1');
-      renderSession(null);
-      showToast('Đang dùng chế độ khách (chỉ lưu máy)');
-    });
-
-    document.getElementById('btn-logout').addEventListener('click', async () => {
-      isGuestSession = false;
-      localStorage.removeItem(GUEST_KEY);
-      await supabase.auth.signOut();
-      revokeScopeUrls();
-      vaultItems.clear();
-      authView.style.display = 'grid'; appShell.style.display = 'none';
-      authStatus.textContent = 'Đã đăng xuất.';
-    });
-
-    supabase.auth.onAuthStateChange((event, nextSession) => {
-      renderSession(nextSession);
-      if ((event === 'SIGNED_IN' || event === 'INITIAL_SESSION') && nextSession && (window.location.search.includes('code=') || window.location.hash.includes('access_token'))) {
-        window.history.replaceState({}, document.title, window.location.pathname);
-      }
-    });
+    supabase.auth.onAuthStateChange((event, nextSession) => { renderSession(nextSession); if ((event === 'SIGNED_IN' || event === 'INITIAL_SESSION') && nextSession && (window.location.search.includes('code=') || window.location.hash.includes('access_token'))) window.history.replaceState({}, document.title, window.location.pathname); });
 
     /* Mục Hiệu ứng */
     (() => {
@@ -1823,9 +1590,6 @@
 
     syncSoundBtn(); syncTickBtn(); applyTheme(localStorage.getItem(THEME_KEY) || 'dark');
     if (localStorage.getItem(RULES_KEY) !== '1') openRulesModal();
-    const oauthErr = readOAuthUrlError();
-    if (oauthErr) authStatus.textContent = `Lỗi đăng nhập: ${oauthErr}`;
-    isGuestSession = localStorage.getItem(GUEST_KEY) === '1';
     const { data: { session }, error: sessionError } = await supabase.auth.getSession();
     if (sessionError) authStatus.textContent = `Lỗi phiên: ${sessionError.message}`;
     renderSession(session);
