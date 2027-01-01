@@ -469,7 +469,7 @@
     import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
     const SUPABASE_URL = 'https://fbbsfobhbfocfyheqjtq.supabase.co';
-    const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
+    const SUPABASE_ANON_KEY = 'sb_publishable_Nl9ZvDZFG126OM6LLouhaA_vDwE6wkR';
 
     const SUBJECTS = [
       { id: 'math', name: 'Toán học' },
@@ -484,7 +484,14 @@
     ];
 
     const CHAT_KEY = 'vsat_max_chat_v1';
-    const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+      auth: {
+        flowType: 'pkce',
+        detectSessionInUrl: true,
+        persistSession: true,
+        autoRefreshToken: true
+      }
+    });
 
     const authView = document.getElementById('auth-view');
     const appShell = document.getElementById('app-shell');
@@ -500,6 +507,14 @@
     function getGoals() { try { return JSON.parse(localStorage.getItem(key('goals')) || '{}'); } catch { return {}; } }
     function getScores() { try { return JSON.parse(localStorage.getItem(key('scores')) || '[]'); } catch { return []; } }
     function getChats() { try { return JSON.parse(localStorage.getItem(CHAT_KEY) || '[]'); } catch { return []; } }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
 
     function buildQuestions(subjectName) {
       return Array.from({ length: 25 }, (_, i) => ({
@@ -536,7 +551,7 @@
         const pct = Math.max(8, Math.min(100, Math.round((goal / 150) * 100)));
         return `
           <button class="subject-tile ${s.id === activeSubjectId ? 'active' : ''}" type="button" data-subj="${s.id}">
-            <div class="subject-name">${s.name}</div>
+            <div class="subject-name">${escapeHtml(s.name)}</div>
             <div class="subject-goal">Mục tiêu: ${goal}/150</div>
             <div class="bar"><i style="width:${pct}%"></i></div>
           </button>
@@ -562,7 +577,7 @@
         const val = Number(goals[s.id] ?? 110);
         return `
           <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid var(--border);">
-            <strong style="font-size:14px;">${s.name}</strong>
+            <strong style="font-size:14px;">${escapeHtml(s.name)}</strong>
             <input type="number" min="0" max="150" value="${val}" data-goal="${s.id}" style="width:90px; padding:8px; border-radius:10px; border:1px solid var(--border); font:inherit;" />
           </div>
         `;
@@ -583,7 +598,7 @@
       document.getElementById('practice-title').textContent = `25 Câu • ${subj.name}`;
 
       document.getElementById('practice-chips').innerHTML = SUBJECTS.map(s => `
-        <button class="chip ${s.id === subj.id ? 'active' : ''}" type="button" data-chip="${s.id}">${s.name}</button>
+        <button class="chip ${s.id === subj.id ? 'active' : ''}" type="button" data-chip="${s.id}">${escapeHtml(s.name)}</button>
       `).join('');
 
       document.querySelectorAll('[data-chip]').forEach(ch => {
@@ -600,7 +615,7 @@
         const chosen = answers[idx];
         return `
           <div class="q-box">
-            <div style="font-weight:700; font-size:14px;">${item.q}</div>
+            <div style="font-weight:700; font-size:14px;">${escapeHtml(item.q)}</div>
             ${item.opts.map((opt, oIdx) => {
               let cls = 'opt-btn';
               if (!graded && chosen === oIdx) cls += ' selected';
@@ -608,7 +623,7 @@
                 if (oIdx === item.ans) cls += ' correct';
                 else if (chosen === oIdx) cls += ' wrong';
               }
-              return `<button class="${cls}" type="button" data-q="${idx}" data-o="${oIdx}">${opt}</button>`;
+              return `<button class="${cls}" type="button" data-q="${idx}" data-o="${oIdx}">${escapeHtml(opt)}</button>`;
             }).join('')}
           </div>
         `;
@@ -632,8 +647,8 @@
       }
       box.innerHTML = list.map(m => `
         <div class="chat-msg">
-          <div class="chat-meta">${m.sender} • ${m.time}</div>
-          <div style="font-size:14px;">${m.text}</div>
+          <div class="chat-meta">${escapeHtml(m.sender)} • ${escapeHtml(m.time)}</div>
+          <div style="font-size:14px;">${escapeHtml(m.text)}</div>
         </div>
       `).join('');
       box.scrollTop = box.scrollHeight;
@@ -652,7 +667,7 @@
       }
       box.innerHTML = scores.map(s => `
         <div style="display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid var(--border); color:var(--text);">
-          <span><strong>${s.subject}</strong> (${s.correct}/25)</span>
+          <span><strong>${escapeHtml(s.subject)}</strong> (${s.correct}/25)</span>
           <strong>${s.score150}/150</strong>
         </div>
       `).join('');
@@ -673,7 +688,9 @@
         currentUser = null;
         authView.style.display = 'grid';
         appShell.style.display = 'none';
-        authStatus.textContent = 'Chưa đăng nhập.';
+        if (!authStatus.textContent.startsWith('Lỗi')) {
+          authStatus.textContent = 'Chưa đăng nhập.';
+        }
       }
     }
 
@@ -722,14 +739,13 @@
     });
 
     document.getElementById('btn-google').addEventListener('click', async () => {
-      if (SUPABASE_ANON_KEY === 'sb_publishable_Nl9ZvDZFG126OM6LLouhaA_vDwE6wkR') {
-        authStatus.textContent = 'Bạn chưa thay SUPABASE_ANON_KEY.';
-        return;
-      }
       const redirectTo = (window.location.protocol === 'http:' || window.location.protocol === 'https:')
         ? `${window.location.origin}${window.location.pathname}`
         : SUPABASE_URL;
-      const { error } = await supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo } });
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: 'google',
+        options: { redirectTo }
+      });
       if (error) authStatus.textContent = `Lỗi: ${error.message}`;
     });
 
@@ -737,11 +753,23 @@
       await supabase.auth.signOut();
       authView.style.display = 'grid';
       appShell.style.display = 'none';
+      authStatus.textContent = 'Đã đăng xuất.';
     });
 
-    const { data: { session } } = await supabase.auth.getSession();
+    supabase.auth.onAuthStateChange((event, nextSession) => {
+      renderSession(nextSession);
+      if (
+        (event === 'SIGNED_IN' || event === 'INITIAL_SESSION') &&
+        nextSession &&
+        (window.location.search.includes('code=') || window.location.hash.includes('access_token'))
+      ) {
+        window.history.replaceState({}, document.title, window.location.pathname);
+      }
+    });
+
+    const { data: { session }, error: sessionError } = await supabase.auth.getSession();
+    if (sessionError) authStatus.textContent = `Lỗi phiên: ${sessionError.message}`;
     renderSession(session);
-    supabase.auth.onAuthStateChange((_e, nextSession) => renderSession(nextSession));
   </script>
 </body>
 </html>
