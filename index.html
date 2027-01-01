@@ -1,102 +1,747 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>V-SAT SMART PRO MAX — Trần Tuấn Quốc</title>
   <style>
     :root {
       --bg: #eef2ff;
-      --bg-grad: radial-gradient(circle at 15% 0%, #dbeafe 0%, #eef2ff 45%, #f8fafc 100%);
-      --card: rgba(255, 255, 255, 0.92);
-      --surface: #f1f5f9;
-      --primary: #4f46e5;
-      --primary-2: #06b6d4;
-      --primary-soft: rgba(79, 70, 229, 0.12);
+      --surface: #ffffff;
+      --soft: #f1f5f9;
       --text: #0f172a;
       --muted: #64748b;
-      --border: rgba(15, 23, 42, 0.09);
-      --success: #059669;
-      --danger: #e11d48;
-      --warn: #d97706;
-      --shadow: 0 12px 30px -12px rgba(30, 27, 75, 0.16);
+      --indigo: #4f46e5;
+      --sky: #0ea5e9;
+      --border: #e2e8f0;
+      --ok: #16a34a;
+      --danger: #dc2626;
     }
-    body.dark {
-      --bg: #070b16;
-      --bg-grad: radial-gradient(circle at 15% 0%, #1e1b4b 0%, #070b16 55%, #050811 100%);
-      --card: rgba(15, 23, 42, 0.88);
-      --surface: #1e293b;
-      --primary: #818cf8;
-      --primary-2: #22d3ee;
-      --primary-soft: rgba(129, 140, 248, 0.16);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --border: rgba(148, 163, 184, 0.16);
-      --shadow: 0 14px 34px -12px rgba(0, 0, 0, 0.55);
-    }
-    * { box-sizing: border-box; font-family: "Inter", system-ui, -apple-system, sans-serif; }
+    * { box-sizing: border-box; }
     body {
-      margin: 0; min-height: 100vh; background: var(--bg-grad); color: var(--text);
-      padding-bottom: 84px; transition: background 0.25s, color 0.25s;
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
     }
 
-    /* Topbar */
-    header {
-      position: sticky; top: 0; z-index: 40;
-      backdrop-filter: blur(14px);
-      background: linear-gradient(120deg, rgba(30,27,75,0.92), rgba(79,70,229,0.88));
-      color: #fff; padding: 12px 14px;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.18);
+    /* Bước 1: Đăng nhập */
+    .auth-wrap {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
     }
-    .hdr-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .hamburger {
-      width: 40px; height: 40px; border-radius: 12px;
-      background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.22);
-      color: #fff; font-size: 19px; display: grid; place-items: center; cursor: pointer;
+    .auth-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px;
+      box-shadow: 0 18px 40px rgba(79, 70, 229, 0.12);
     }
-    header h1 { margin: 0; font-size: 15.5px; font-weight: 800; letter-spacing: 0.2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    header p { margin: 2px 0 0; font-size: 11px; opacity: 0.85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .chip-live {
-      padding: 5px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
-      background: rgba(16, 185, 129, 0.22); border: 1px solid rgba(110, 231, 183, 0.45);
-      color: #ecfdf5; white-space: nowrap;
+    .auth-badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #eef2ff;
+      color: var(--indigo);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .btn-google {
+      width: 100%;
+      margin-top: 18px;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 0;
+      background: linear-gradient(135deg, #3730a3, #4f46e5);
+      color: #fff;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .auth-status {
+      margin-top: 12px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: var(--soft);
+      color: var(--muted);
+      font-size: 13px;
+      word-break: break-word;
     }
 
-    /* Drawer mục lục 3 gạch */
-    .backdrop {
-      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.55);
-      backdrop-filter: blur(3px); z-index: 60; opacity: 0; pointer-events: none; transition: 0.2s;
+    /* App Shell */
+    .app-shell { display: none; min-height: 100vh; padding-bottom: 86px; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: linear-gradient(135deg, #3730a3, #4f46e5 55%, #6366f1);
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(55, 48, 163, 0.2);
     }
-    .backdrop.open { opacity: 1; pointer-events: auto; }
-    aside.drawer {
-      position: fixed; top: 0; left: 0; bottom: 0; width: min(300px, 84vw);
-      background: var(--card); backdrop-filter: blur(18px);
-      border-right: 1px solid var(--border); z-index: 70;
-      transform: translateX(-104%); transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-      display: flex; flex-direction: column; padding: 16px; gap: 10px;
+    .topbar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
-    aside.drawer.open { transform: translateX(0); }
-    .drawer-head {
-      display: flex; align-items: center; justify-content: space-between;
-      padding-bottom: 10px; border-bottom: 1px solid var(--border);
+    .topbar-left { display: flex; align-items: center; gap: 12px; }
+    .menu-btn {
+      width: 42px; height: 42px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
     }
-    .drawer-head strong { font-size: 14px; }
-    .drawer-section { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); margin-top: 6px; font-weight: 700; }
+    .brand-title { font-weight: 800; font-size: 16px; }
+    .brand-sub { font-size: 12px; opacity: 0.9; margin-top: 2px; }
+    .realtime-pill {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.25);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* Drawer */
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.45);
+    }
+    .drawer-backdrop.open { display: block; }
+    .drawer {
+      width: 280px;
+      height: 100%;
+      background: var(--surface);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
     .drawer-item {
-      width: 100%; text-align: left; padding: 11px 12px; border-radius: 12px;
-      background: transparent; color: var(--text); border: 1px solid transparent;
-      display: flex; align-items: center; justify-content: space-between; font-size: 13.5px; font-weight: 600; cursor: pointer;
+      text-align: left;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
     }
-    .drawer-item.active { background: var(--primary-soft); color: var(--primary); border-color: rgba(79,70,229,0.28); }
-    .drawer-foot { margin-top: auto; display: flex; flex-direction: column; gap: 8px; padding-top: 10px; border-top: 1px solid var(--border); }
+    .drawer-item:hover { background: var(--soft); }
 
-    /* Main */
-    main { max-width: 780px; margin: 0 auto; padding: 14px 12px; }
-    .card {
-      background: var(--card); backdrop-filter: blur(14px);
-      border: 1px solid var(--border); border-radius: 18px;
-      padding: 15px; margin-bottom: 12px; box-shadow: var(--shadow);
-    }
+    .container { max-width: 980px; margin: 0 auto; padding: 18px 16px; }
+    .page { display: none; }
+    .page.active { display: block; }
+
     .hero {
-      background: linear-gradient(135deg, #4f46e5 
+      background: linear-gradient(135deg, #2563eb, #0ea5e9 60%, #38bdf8);
+      color: #fff;
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 14px 30px rgba(14, 165, 233, 0.22);
+      margin-bottom: 18px;
+    }
+    .hero h1 { margin: 0 0 6px; font-size: 26px; }
+    .hero p { margin: 0 0 16px; font-size: 14px; opacity: 0.95; line-height: 1.45; }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .hero-stat {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 16px;
+      padding: 14px 10px;
+      text-align: center;
+    }
+    .hero-stat strong { display: block; font-size: 20px; font-weight: 800; }
+    .hero-stat span { font-size: 12px; opacity: 0.92; }
+
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+      margin-bottom: 16px;
+    }
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .section-head h2 { margin: 0; font-size: 18px; }
+    .scale-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #eef2ff;
+      color: var(--indigo);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .subject-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .subject-tile {
+      text-align: left;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      cursor: pointer;
+    }
+    .subject-tile.active { border-color: var(--indigo); box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.12); }
+    .subject-name { font-size: 16px; font-weight: 800; margin-bottom: 4px; }
+    .subject-goal { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+    .bar { height: 6px; border-radius: 999px; background: var(--soft); overflow: hidden; }
+    .bar > i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--indigo), var(--sky)); }
+
+    .btn {
+      border: 0;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--indigo); color: #fff; }
+    .btn-soft { background: var(--soft); color: var(--text); }
+    .btn-danger { background: #fee2e2; color: var(--danger); }
+
+    .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--soft);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip.active { background: var(--indigo); color: #fff; border-color: var(--indigo); }
+
+    .q-box {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px;
+      margin-bottom: 12px;
+      background: #fafbff;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 11px 14px;
+      margin-top: 8px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .opt-btn.selected { border-color: var(--indigo); background: #eef2ff; }
+    .opt-btn.correct { border-color: var(--ok); background: #dcfce7; }
+    .opt-btn.wrong { border-color: var(--danger); background: #fee2e2; }
+
+    /* Chat */
+    .chat-box {
+      max-height: 360px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 16px;
+      background: var(--soft);
+      margin-bottom: 12px;
+    }
+    .chat-msg {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 13px;
+    }
+    .chat-meta { font-size: 12px; font-weight: 700; color: var(--indigo); margin-bottom: 3px; }
+    .chat-form { display: flex; gap: 8px; }
+    .chat-input {
+      flex: 1;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font: inherit;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 8px 10px;
+    }
+    .bottom-nav-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 3px;
+    }
+    .nav-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 9px 4px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .nav-btn.active { background: #eef2ff; color: var(--indigo); }
+  </style>
+</head>
+<body>
+  <!-- BƯỚC 1: ĐĂNG NHẬP GOOGLE -->
+  <div id="auth-view" class="auth-wrap">
+    <div class="auth-card">
+      <div class="auth-badge">V-SAT SMART PRO MAX</div>
+      <h1 style="margin:0 0 6px; font-size:22px;">Đăng nhập để vào web</h1>
+      <p style="margin:0; color:var(--muted); font-size:14px;">Xác thực Google trước khi mở 9 môn V-SAT, đề 25 câu, phòng mã và trò chuyện.</p>
+      <button id="btn-google" class="btn-google" type="button">Đăng nhập bằng Google</button>
+      <div id="auth-status" class="auth-status">Đang kiểm tra phiên đăng nhập...</div>
+    </div>
+  </div>
+
+  <!-- BƯỚC 2: TRANG CHÍNH SAU ĐĂNG NHẬP -->
+  <div id="app-shell" class="app-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="topbar-left">
+          <button id="btn-menu" class="menu-btn" type="button" aria-label="Mở mục lục">☰</button>
+          <div>
+            <div class="brand-title">V-SAT SMART PRO MAX</div>
+            <div class="brand-sub">Trần Tuấn Quốc • Chuẩn 25 câu/bài</div>
+          </div>
+        </div>
+        <div class="realtime-pill">Realtime OK</div>
+      </div>
+    </header>
+
+    <div id="drawer-backdrop" class="drawer-backdrop">
+      <aside class="drawer">
+        <div style="font-weight:800; font-size:16px; margin-bottom:6px;">Mục lục V-SAT</div>
+        <button class="drawer-item" data-page="subjects">9 Môn V-SAT</button>
+        <button class="drawer-item" data-page="goals">Mục tiêu 0–150</button>
+        <button class="drawer-item" data-page="practice">25 Câu luyện đề</button>
+        <button class="drawer-item" data-page="room">Phòng mã</button>
+        <button class="drawer-item" data-page="chat">Trò chuyện bạn bè</button>
+        <button class="drawer-item" data-page="profile">Hồ sơ &amp; Đăng xuất</button>
+      </aside>
+    </div>
+
+    <main class="container">
+      <section id="page-subjects" class="page active">
+        <div class="hero">
+          <h1 id="hero-title">Xin chào, Học viên</h1>
+          <p>Chạm ☰ để mở mục lục gọn hoặc chọn 1 trong 9 môn V-SAT bên dưới.</p>
+          <div class="hero-stats">
+            <div class="hero-stat"><strong id="stat-submitted">0</strong><span>Bài đã nộp</span></div>
+            <div class="hero-stat"><strong id="stat-avg">0/150</strong><span>Điểm TB</span></div>
+            <div class="hero-stat"><strong id="stat-top3">330/450</strong><span>Top 3 môn</span></div>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-head">
+            <h2>Danh sách 9 môn V-SAT</h2>
+            <span class="scale-pill">Thang 0–150</span>
+          </div>
+          <div id="subject-grid" class="subject-grid"></div>
+        </div>
+      </section>
+
+      <section id="page-goals" class="page">
+        <div class="section-card">
+          <div class="section-head">
+            <h2>Mục tiêu điểm từng môn</h2>
+            <span class="scale-pill">Chuẩn 110/150</span>
+          </div>
+          <div id="goals-list"></div>
+        </div>
+      </section>
+
+      <section id="page-practice" class="page">
+        <div class="section-card">
+          <div class="section-head">
+            <h2 id="practice-title">25 Câu luyện đề</h2>
+            <button id="btn-reset-quiz" class="btn btn-soft" type="button">Làm lại</button>
+          </div>
+          <div id="practice-chips" class="chips"></div>
+          <div id="quiz-list"></div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-top:14px;">
+            <div id="quiz-score" style="font-weight:700; color:var(--indigo);"></div>
+            <button id="btn-submit-quiz" class="btn btn-primary" type="button">Nộp bài &amp; quy đổi 0–150</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="page-room" class="page">
+        <div class="section-card">
+          <h2>Phòng mã thi thử</h2>
+          <p style="color:var(--muted); font-size:13px;">Nhập mã phòng (ví dụ <strong>VSAT2027</strong>) để đánh dấu đề làm chung.</p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <input id="room-input" class="chat-input" type="text" placeholder="Nhập mã phòng..." />
+            <button id="btn-join-room" class="btn btn-primary" type="button">Vào phòng</button>
+          </div>
+          <p id="room-status" style="margin-top:12px; font-weight:700; color:var(--indigo);"></p>
+        </div>
+      </section>
+
+      <section id="page-chat" class="page">
+        <div class="section-card">
+          <div class="section-head">
+            <h2>Trò chuyện với bạn bè</h2>
+            <span class="scale-pill">Nháp trên máy</span>
+          </div>
+          <div id="chat-messages" class="chat-box"></div>
+          <form id="chat-form" class="chat-form">
+            <input id="chat-input" class="chat-input" type="text" placeholder="Nhắn tin trao đổi đề V-SAT..." required />
+            <button class="btn btn-primary" type="submit">Gửi</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="page-profile" class="page">
+        <div class="section-card">
+          <div class="section-head">
+            <h2>Hồ sơ học viên</h2>
+            <button id="btn-logout" class="btn btn-danger" type="button">Đăng xuất / Đổi tài khoản</button>
+          </div>
+          <div id="profile-name" style="font-weight:800; font-size:17px;"></div>
+          <div id="profile-email" style="color:var(--muted); font-size:13px; margin-top:4px;"></div>
+        </div>
+        <div class="section-card">
+          <h2>Lịch sử nộp bài</h2>
+          <div id="history-list" style="color:var(--muted); font-size:13px;">Chưa có bài nộp.</div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <div class="bottom-nav-inner">
+        <button class="nav-btn active" data-page="subjects">9 Môn</button>
+        <button class="nav-btn" data-page="goals">Mục tiêu</button>
+        <button class="nav-btn" data-page="practice">25 Câu</button>
+        <button class="nav-btn" data-page="room">Phòng mã</button>
+        <button class="nav-btn" data-page="chat">Chat</button>
+        <button class="nav-btn" data-page="profile">Hồ sơ</button>
+      </div>
+    </nav>
+  </div>
+
+  <script type="module">
+    import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+    const SUPABASE_URL = 'https://fbbsfobhbfocfyheqjtq.supabase.co';
+    const SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
+
+    const SUBJECTS = [
+      { id: 'math', name: 'Toán học' },
+      { id: 'physics', name: 'Vật lí' },
+      { id: 'chemistry', name: 'Hóa học' },
+      { id: 'biology', name: 'Sinh học' },
+      { id: 'history', name: 'Lịch sử' },
+      { id: 'geography', name: 'Địa lí' },
+      { id: 'literature', name: 'Ngữ văn' },
+      { id: 'english', name: 'Tiếng Anh' },
+      { id: 'economics', name: 'Giáo dục Kinh tế & Pháp luật' }
+    ];
+
+    const CHAT_KEY = 'vsat_max_chat_v1';
+    const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const authView = document.getElementById('auth-view');
+    const appShell = document.getElementById('app-shell');
+    const authStatus = document.getElementById('auth-status');
+    const drawerBackdrop = document.getElementById('drawer-backdrop');
+
+    let currentUser = null;
+    let activeSubjectId = SUBJECTS[0].id;
+    let answers = {};
+    let graded = false;
+
+    function key(name) { return `vsat_max_${currentUser?.id || 'guest'}_${name}`; }
+    function getGoals() { try { return JSON.parse(localStorage.getItem(key('goals')) || '{}'); } catch { return {}; } }
+    function getScores() { try { return JSON.parse(localStorage.getItem(key('scores')) || '[]'); } catch { return []; } }
+    function getChats() { try { return JSON.parse(localStorage.getItem(CHAT_KEY) || '[]'); } catch { return []; } }
+
+    function buildQuestions(subjectName) {
+      return Array.from({ length: 25 }, (_, i) => ({
+        q: `Câu ${i + 1} (${subjectName}): Chọn đáp án đúng chuẩn 25 câu V-SAT.`,
+        opts: ['Phương án A', 'Phương án B', 'Phương án C', 'Phương án D'],
+        ans: i % 4
+      }));
+    }
+
+    function switchPage(page) {
+      document.querySelectorAll('.page').forEach(el => el.classList.toggle('active', el.id === `page-${page}`));
+      document.querySelectorAll('.nav-btn').forEach(el => el.classList.toggle('active', el.dataset.page === page));
+      drawerBackdrop.classList.remove('open');
+      if (page === 'goals') renderGoals();
+      if (page === 'practice') renderPractice();
+      if (page === 'chat') renderChat();
+      if (page === 'profile') renderProfile();
+    }
+
+    function renderSubjects() {
+      const goals = getGoals();
+      const scores = getScores();
+      const submitted = scores.length;
+      const avg = submitted ? Math.round(scores.reduce((s, x) => s + x.score150, 0) / submitted) : 0;
+      const top3 = submitted ? scores.map(x => x.score150).sort((a, b) => b - a).slice(0, 3).reduce((a, b) => a + b, 0) : 330;
+
+      document.getElementById('stat-submitted').textContent = String(submitted);
+      document.getElementById('stat-avg').textContent = `${avg}/150`;
+      document.getElementById('stat-top3').textContent = `${top3}/450`;
+
+      const grid = document.getElementById('subject-grid');
+      grid.innerHTML = SUBJECTS.map(s => {
+        const goal = Number(goals[s.id] ?? 110);
+        const pct = Math.max(8, Math.min(100, Math.round((goal / 150) * 100)));
+        return `
+          <button class="subject-tile ${s.id === activeSubjectId ? 'active' : ''}" type="button" data-subj="${s.id}">
+            <div class="subject-name">${s.name}</div>
+            <div class="subject-goal">Mục tiêu: ${goal}/150</div>
+            <div class="bar"><i style="width:${pct}%"></i></div>
+          </button>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('[data-subj]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeSubjectId = btn.dataset.subj;
+          answers = {};
+          graded = false;
+          renderSubjects();
+          renderPractice();
+          switchPage('practice');
+        });
+      });
+    }
+
+    function renderGoals() {
+      const goals = getGoals();
+      const box = document.getElementById('goals-list');
+      box.innerHTML = SUBJECTS.map(s => {
+        const val = Number(goals[s.id] ?? 110);
+        return `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid var(--border);">
+            <strong style="font-size:14px;">${s.name}</strong>
+            <input type="number" min="0" max="150" value="${val}" data-goal="${s.id}" style="width:90px; padding:8px; border-radius:10px; border:1px solid var(--border); font:inherit;" />
+          </div>
+        `;
+      }).join('');
+
+      box.querySelectorAll('[data-goal]').forEach(inp => {
+        inp.addEventListener('change', () => {
+          const next = getGoals();
+          next[inp.dataset.goal] = Math.max(0, Math.min(150, Number(inp.value) || 0));
+          localStorage.setItem(key('goals'), JSON.stringify(next));
+          renderSubjects();
+        });
+      });
+    }
+
+    function renderPractice() {
+      const subj = SUBJECTS.find(s => s.id === activeSubjectId) || SUBJECTS[0];
+      document.getElementById('practice-title').textContent = `25 Câu • ${subj.name}`;
+
+      document.getElementById('practice-chips').innerHTML = SUBJECTS.map(s => `
+        <button class="chip ${s.id === subj.id ? 'active' : ''}" type="button" data-chip="${s.id}">${s.name}</button>
+      `).join('');
+
+      document.querySelectorAll('[data-chip]').forEach(ch => {
+        ch.addEventListener('click', () => {
+          activeSubjectId = ch.dataset.chip;
+          answers = {};
+          graded = false;
+          renderPractice();
+        });
+      });
+
+      const questions = buildQuestions(subj.name);
+      document.getElementById('quiz-list').innerHTML = questions.map((item, idx) => {
+        const chosen = answers[idx];
+        return `
+          <div class="q-box">
+            <div style="font-weight:700; font-size:14px;">${item.q}</div>
+            ${item.opts.map((opt, oIdx) => {
+              let cls = 'opt-btn';
+              if (!graded && chosen === oIdx) cls += ' selected';
+              if (graded) {
+                if (oIdx === item.ans) cls += ' correct';
+                else if (chosen === oIdx) cls += ' wrong';
+              }
+              return `<button class="${cls}" type="button" data-q="${idx}" data-o="${oIdx}">${opt}</button>`;
+            }).join('')}
+          </div>
+        `;
+      }).join('');
+
+      document.querySelectorAll('[data-q]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (graded) return;
+          answers[Number(btn.dataset.q)] = Number(btn.dataset.o);
+          renderPractice();
+        });
+      });
+    }
+
+    function renderChat() {
+      const box = document.getElementById('chat-messages');
+      const list = getChats();
+      if (!list.length) {
+        box.innerHTML = '<div style="color:var(--muted); font-size:13px;">Chưa có tin nhắn. Nhắn thử cho các bạn ở khung dưới.</div>';
+        return;
+      }
+      box.innerHTML = list.map(m => `
+        <div class="chat-msg">
+          <div class="chat-meta">${m.sender} • ${m.time}</div>
+          <div style="font-size:14px;">${m.text}</div>
+        </div>
+      `).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function renderProfile() {
+      const name = currentUser?.user_metadata?.full_name || currentUser?.email || 'Học viên';
+      document.getElementById('profile-name').textContent = name;
+      document.getElementById('profile-email').textContent = currentUser?.email || '';
+
+      const scores = getScores();
+      const box = document.getElementById('history-list');
+      if (!scores.length) {
+        box.textContent = 'Chưa có bài nộp.';
+        return;
+      }
+      box.innerHTML = scores.map(s => `
+        <div style="display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid var(--border); color:var(--text);">
+          <span><strong>${s.subject}</strong> (${s.correct}/25)</span>
+          <strong>${s.score150}/150</strong>
+        </div>
+      `).join('');
+    }
+
+    function renderSession(session) {
+      if (session?.user) {
+        currentUser = session.user;
+        const first = (currentUser.user_metadata?.full_name || 'Học viên').split(' ').slice(-1)[0];
+        document.getElementById('hero-title').textContent = `Xin chào, ${first}`;
+        authView.style.display = 'none';
+        appShell.style.display = 'block';
+        renderSubjects();
+        renderPractice();
+        renderChat();
+        renderProfile();
+      } else {
+        currentUser = null;
+        authView.style.display = 'grid';
+        appShell.style.display = 'none';
+        authStatus.textContent = 'Chưa đăng nhập.';
+      }
+    }
+
+    document.getElementById('btn-menu').addEventListener('click', () => drawerBackdrop.classList.add('open'));
+    drawerBackdrop.addEventListener('click', e => { if (e.target === drawerBackdrop) drawerBackdrop.classList.remove('open'); });
+    document.querySelectorAll('[data-page]').forEach(btn => btn.addEventListener('click', () => switchPage(btn.dataset.page)));
+
+    document.getElementById('btn-reset-quiz').addEventListener('click', () => {
+      answers = {};
+      graded = false;
+      document.getElementById('quiz-score').textContent = '';
+      renderPractice();
+    });
+
+    document.getElementById('btn-submit-quiz').addEventListener('click', () => {
+      const subj = SUBJECTS.find(s => s.id === activeSubjectId) || SUBJECTS[0];
+      const questions = buildQuestions(subj.name);
+      let correct = 0;
+      questions.forEach((q, i) => { if (answers[i] === q.ans) correct += 1; });
+      const score150 = Math.round((correct / 25) * 150);
+      graded = true;
+      renderPractice();
+      document.getElementById('quiz-score').textContent = `Đúng ${correct}/25 • Quy đổi: ${score150}/150`;
+
+      const next = [{ subject: subj.name, correct, score150 }, ...getScores()].slice(0, 20);
+      localStorage.setItem(key('scores'), JSON.stringify(next));
+      renderSubjects();
+    });
+
+    document.getElementById('btn-join-room').addEventListener('click', () => {
+      const code = document.getElementById('room-input').value.trim().toUpperCase();
+      document.getElementById('room-status').textContent = code ? `Đã vào phòng: ${code}` : 'Vui lòng nhập mã phòng.';
+    });
+
+    document.getElementById('chat-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const inp = document.getElementById('chat-input');
+      const text = inp.value.trim();
+      if (!text) return;
+      const sender = currentUser?.user_metadata?.full_name || currentUser?.email || 'Học viên';
+      const time = new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+      const next = [...getChats(), { sender, time, text }].slice(-60);
+      localStorage.setItem(CHAT_KEY, JSON.stringify(next));
+      inp.value = '';
+      renderChat();
+    });
+
+    document.getElementById('btn-google').addEventListener('click', async () => {
+      if (SUPABASE_ANON_KEY === 'sb_publishable_Nl9ZvDZFG126OM6LLouhaA_vDwE6wkR') {
+        authStatus.textContent = 'Bạn chưa thay SUPABASE_ANON_KEY.';
+        return;
+      }
+      const redirectTo = (window.location.protocol === 'http:' || window.location.protocol === 'https:')
+        ? `${window.location.origin}${window.location.pathname}`
+        : SUPABASE_URL;
+      const { error } = await supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo } });
+      if (error) authStatus.textContent = `Lỗi: ${error.message}`;
+    });
+
+    document.getElementById('btn-logout').addEventListener('click', async () => {
+      await supabase.auth.signOut();
+      authView.style.display = 'grid';
+      appShell.style.display = 'none';
+    });
+
+    const { data: { session } } = await supabase.auth.getSession();
+    renderSession(session);
+    supabase.auth.onAuthStateChange((_e, nextSession) => renderSession(nextSession));
+  </script>
+</body>
+</html>
