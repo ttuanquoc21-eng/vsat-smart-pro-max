@@ -334,7 +334,7 @@
       <div class="rules-head">
         <div>
           <div id="rules-title" style="font-weight:900; font-size:18px; color:var(--strong);">Quy luật sử dụng V-SAT SMART PRO MAX</div>
-          <div style="font-size:12.5px; color:var(--muted); margin-top:2px;">Phiên bản v1.4 • Đăng nhập Gmail • Hỗ trợ Admin trực tiếp</div>
+          <div style="font-size:12.5px; color:var(--muted); margin-top:2px;">Phiên bản v1.5 • Đăng nhập Gmail + Mật khẩu • Hỗ trợ Admin trực tiếp</div>
         </div>
         <button id="btn-rules-close" class="btn btn-soft" type="button">✕</button>
       </div>
@@ -342,7 +342,7 @@
         <table class="rules-table">
           <thead><tr><th>Điều</th><th>Hạng mục</th><th>Quy định sử dụng</th></tr></thead>
           <tbody>
-            <tr class="rule-c1"><td class="mono nowrap"><strong>01</strong></td><td class="nowrap"><strong>Tài khoản &amp; Dữ liệu</strong></td><td>Đăng nhập bằng Gmail; mục tiêu, EXP, lịch sử đề lưu trên trình duyệt (nên xuất JSON định kỳ).</td></tr>
+            <tr class="rule-c1"><td class="mono nowrap"><strong>01</strong></td><td class="nowrap"><strong>Tài khoản &amp; Dữ liệu</strong></td><td>Đăng nhập bằng Gmail + Mật khẩu; mục tiêu, EXP, lịch sử đề lưu trên trình duyệt (nên xuất JSON định kỳ).</td></tr>
             <tr class="rule-c2"><td class="mono nowrap"><strong>02</strong></td><td class="nowrap"><strong>Trung thực EXP &amp; Rank</strong></td><td>25 cấp bậc chỉ tăng bằng EXP thật từ điểm danh, nhiệm vụ ngày, đồng hồ tập trung và nộp bài.</td></tr>
             <tr class="rule-c3"><td class="mono nowrap"><strong>03</strong></td><td class="nowrap"><strong>Luyện đề &amp; Thời gian</strong></td><td>Tự giác căn giờ theo mốc đề; hết giờ hệ thống tự chốt điểm quy đổi thang 0–150.</td></tr>
             <tr class="rule-c4"><td class="mono nowrap"><strong>04</strong></td><td class="nowrap"><strong>Phòng mã &amp; Chat</strong></td><td>Trao đổi văn minh, không spam hoặc gửi thông tin nhạy cảm.</td></tr>
@@ -361,7 +361,7 @@
     </div>
   </div>
 
-  <!-- Auth bằng Gmail -->
+  <!-- Auth bằng Gmail + Mật khẩu (không dùng OTP) -->
   <div id="auth-view" class="auth-wrap">
     <div class="auth-card">
       <div class="auth-top">
@@ -372,24 +372,15 @@
         </div>
       </div>
       <h1 style="margin:0 0 6px; font-size:22px; color:var(--strong);">Đăng nhập bằng Gmail</h1>
-      <p style="margin:0 0 14px; color:var(--muted); font-size:14px;">Nhập Gmail và mật khẩu để vào web (hoặc nhận mã OTP 6 số gửi về Gmail).</p>
+      <p style="margin:0 0 14px; color:var(--muted); font-size:14px;">Nhập Gmail và mật khẩu để vào web (không cần OTP).</p>
 
       <form id="email-auth-form" style="display:grid; gap:10px;">
         <input id="auth-email" class="field-input" type="email" autocomplete="email" placeholder="Nhập Gmail (VD: ban@gmail.com)" required />
         <input id="auth-password" class="field-input" type="password" autocomplete="current-password" placeholder="Mật khẩu (tối thiểu 6 ký tự)" required />
-        <button id="btn-email-login" class="btn-gmail" type="submit">Đăng nhập bằng Gmail</button>
+        <button id="btn-email-login" class="btn-gmail" type="submit">Đăng nhập</button>
       </form>
 
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px;">
-        <button id="btn-email-signup" class="btn btn-soft" type="button">Tạo tài khoản</button>
-        <button id="btn-email-otp" class="btn btn-teal" type="button">Gửi mã OTP Gmail</button>
-      </div>
-
-      <div id="auth-otp-box" style="display:none; margin-top:10px; gap:8px;">
-        <input id="auth-otp-code" class="field-input mono" type="text" inputmode="numeric" placeholder="Nhập mã 6 số gửi về Gmail..." />
-        <button id="btn-verify-otp" class="btn btn-primary" type="button">Xác nhận OTP</button>
-      </div>
-
+      <button id="btn-email-signup" class="btn btn-soft" style="width:100%; margin-top:8px;" type="button">Tạo tài khoản mới</button>
       <div id="auth-status" class="auth-status">Đang kiểm tra phiên đăng nhập...</div>
     </div>
   </div>
@@ -1168,32 +1159,32 @@
       } else { currentUser = null; authView.style.display = 'grid'; appShell.style.display = 'none'; authStatus.textContent = 'Chưa đăng nhập.'; }
     }
 
-    /* Gmail Auth events */
+    /* Gmail + Password Auth (không OTP) */
     const normalizeGmail = (v) => (v || '').trim().toLowerCase();
     document.getElementById('email-auth-form').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const email = normalizeGmail(document.getElementById('auth-email').value), password = document.getElementById('auth-password').value;
+      const email = normalizeGmail(document.getElementById('auth-email').value);
+      const password = document.getElementById('auth-password').value;
       authStatus.textContent = 'Đang đăng nhập...';
       const { error } = await supabase.auth.signInWithPassword({ email, password });
-      if (error) authStatus.textContent = `Lỗi: ${error.message}`;
+      if (error) authStatus.textContent = `Lỗi đăng nhập: ${error.message}`;
     });
     document.getElementById('btn-email-signup').addEventListener('click', async () => {
-      const email = normalizeGmail(document.getElementById('auth-email').value), password = document.getElementById('auth-password').value;
-      if (!email || password.length < 6) { authStatus.textContent = 'Nhập Gmail và mật khẩu >= 6 ký tự.'; return; }
-      const { error } = await supabase.auth.signUp({ email, password });
-      authStatus.textContent = error ? `Lỗi: ${error.message}` : 'Đã gửi mail xác nhận (hoặc đăng nhập ngay nếu tắt Confirm email).';
-    });
-    document.getElementById('btn-email-otp').addEventListener('click', async () => {
       const email = normalizeGmail(document.getElementById('auth-email').value);
-      if (!email) { authStatus.textContent = 'Nhập Gmail trước.'; return; }
-      const { error } = await supabase.auth.signInWithOtp({ email, options: { shouldCreateUser: true } });
-      if (error) authStatus.textContent = `Lỗi OTP: ${error.message}`;
-      else { document.getElementById('auth-otp-box').style.display = 'flex'; authStatus.textContent = `Đã gửi mã OTP tới ${email}.`; }
-    });
-    document.getElementById('btn-verify-otp').addEventListener('click', async () => {
-      const email = normalizeGmail(document.getElementById('auth-email').value), token = document.getElementById('auth-otp-code').value.trim();
-      const { error } = await supabase.auth.verifyOtp({ email, token, type: 'email' });
-      if (error) authStatus.textContent = `OTP sai: ${error.message}`;
+      const password = document.getElementById('auth-password').value;
+      if (!email || password.length < 6) {
+        authStatus.textContent = 'Vui lòng nhập Gmail và mật khẩu ít nhất 6 ký tự.';
+        return;
+      }
+      authStatus.textContent = 'Đang tạo tài khoản...';
+      const { data, error } = await supabase.auth.signUp({ email, password });
+      if (error) {
+        authStatus.textContent = `Lỗi đăng ký: ${error.message}`;
+      } else if (data?.session) {
+        authStatus.textContent = 'Tạo tài khoản thành công!';
+      } else {
+        authStatus.textContent = 'Đã tạo tài khoản! Nếu chưa đăng nhập ngay được, hãy tắt "Confirm email" trên Supabase.';
+      }
     });
     document.getElementById('btn-logout').addEventListener('click', async () => { await supabase.auth.signOut(); authView.style.display = 'grid'; appShell.style.display = 'none'; });
     supabase.auth.onAuthStateChange((_e, s) => renderSession(s));
