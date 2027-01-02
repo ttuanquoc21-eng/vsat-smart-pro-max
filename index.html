@@ -160,7 +160,6 @@
     .scale-pill.red { background: rgba(239, 68, 68, 0.22); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.55); }
     html[data-theme="light"] .scale-pill.red { color: #991b1b; }
 
-    /* Notes 3 nhóm */
     .notes-toolbar { display: grid; grid-template-columns: 1.4fr 1fr auto auto; gap: 8px; margin-bottom: 14px; }
     @media (max-width: 820px) { .notes-toolbar { grid-template-columns: 1fr 1fr; } }
     .notes-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
@@ -178,14 +177,12 @@
     .note-review-chips { display: flex; gap: 6px; flex-wrap: wrap; }
     .note-group.hidden { display: none; }
 
-    /* Upload */
     .dropzone { border: 2px dashed rgba(239, 68, 68, 0.75); border-radius: 16px; padding: 18px; background: rgba(239, 68, 68, 0.08); text-align: center; cursor: pointer; }
     .upload-progress { height: 8px; border-radius: 999px; background: var(--surface); overflow: hidden; margin-top: 10px; display: none; }
     .upload-progress > i { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, #ef4444, #f97316); transition: width 0.2s ease; }
     .file-list { margin-top: 12px; display: grid; gap: 8px; }
     .file-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 10px 12px; border-radius: 14px; border: 1px solid rgba(239, 68, 68, 0.35); background: rgba(239, 68, 68, 0.08); }
 
-    /* Goals & Converter */
     .combo-toolbar { display: grid; grid-template-columns: 1.2fr 1.4fr auto; gap: 10px; margin-bottom: 14px; align-items: center; }
     @media (max-width: 780px) { .combo-toolbar { grid-template-columns: 1fr; } }
     .combo-summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 14px 16px; border-radius: 16px; border: 1px solid rgba(56, 189, 248, 0.35); background: linear-gradient(135deg, rgba(29, 78, 216, 0.18), rgba(124, 58, 237, 0.16)); margin-bottom: 14px; }
@@ -198,7 +195,6 @@
     .conv-res-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 14px 0; }
     @media (max-width: 640px) { .conv-res-grid { grid-template-columns: 1fr; } }
 
-    /* Support */
     .support-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 14px; }
     @media (max-width: 780px) { .support-grid { grid-template-columns: 1fr; } }
     .faq-bar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
@@ -209,7 +205,6 @@
     .ticket-badge { padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; }
     .ticket-badge.open { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
 
-    /* FX Grid (10 hiệu ứng Pro Max) */
     .fx-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
     @media (max-width: 960px) { .fx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     .fx-card { text-align: left; padding: 15px; border-radius: 18px; border: 1.5px solid var(--border); background: var(--surface-2); color: var(--text); cursor: pointer; transition: transform 0.12s ease, border-color 0.15s ease; }
@@ -223,7 +218,6 @@
     @media (max-width: 640px) { .fx-sliders { grid-template-columns: 1fr; } }
     .fx-slider-row { display: flex; align-items: center; gap: 10px; background: var(--surface-2); padding: 12px 14px; border-radius: 14px; border: 1px solid var(--border); }
 
-    /* Quiz */
     .exam-bar { position: sticky; top: 64px; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 12px 14px; margin-bottom: 12px; border-radius: 16px; border: 1px solid var(--border); background: var(--surface-2); backdrop-filter: blur(12px); }
     .exam-bar-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .exam-clock { padding: 7px 14px; border-radius: 12px; border: 1px solid var(--cyan); background: var(--surface); color: var(--cyan); font-size: 18px; font-weight: 800; min-width: 86px; text-align: center; }
@@ -334,7 +328,7 @@
       <div class="rules-head">
         <div>
           <div id="rules-title" style="font-weight:900; font-size:18px; color:var(--strong);">Quy luật sử dụng V-SAT SMART PRO MAX</div>
-          <div style="font-size:12.5px; color:var(--muted); margin-top:2px;">Phiên bản v1.8 • 10 Hiệu ứng Pro Max • Sổ ghi chú 3 nhóm</div>
+          <div style="font-size:12.5px; color:var(--muted); margin-top:2px;">Phiên bản v1.9 • Supabase Realtime Chat • 10 Hiệu ứng Pro Max</div>
         </div>
         <button id="btn-rules-close" class="btn btn-soft" type="button">✕</button>
       </div>
@@ -650,7 +644,6 @@
         </div>
       </section>
 
-      <!-- Mục Hiệu ứng Pro Max (10 kiểu) -->
       <section id="page-fx" class="page">
         <div class="section-card">
           <div class="section-head">
@@ -704,7 +697,7 @@
           <div class="section-head"><h2>Trò chuyện với bạn bè</h2><span id="chat-room-pill" class="scale-pill mono">Phòng: CHUNG</span></div>
           <div id="chat-messages" class="chat-box"></div>
           <form id="chat-form" class="chat-form">
-            <input id="chat-input" class="chat-input" type="text" placeholder="Nhắn tin trao đổi đề V-SAT..." required />
+            <input id="chat-input" class="chat-input" type="text" maxlength="500" placeholder="Nhắn tin trao đổi đề V-SAT..." required />
             <button class="btn btn-primary" type="submit">Gửi</button>
           </form>
         </div>
@@ -832,6 +825,14 @@
   <div id="toast" class="toast"></div>
 
   <script type="module">
+    import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+    const SUPABASE_URL = 'https://fbbsfobhbfocfyheqjtq.supabase.co';
+    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_Nl9ZvDZFG126OM6LLouhaA_vDwE6wkR';
+    const SUPABASE_TABLE = 'room_chats';
+
+    const sbClient = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
     const ADMIN_GMAIL = 'ttuanquoc21@gmail.com';
     const MAX_FILE_BYTES = 1024 * 1024 * 1024;
     const CHECKIN_COOLDOWN_MS = 24 * 60 * 60 * 1000;
@@ -889,6 +890,9 @@
     let remainingSec = 90 * 60, timerId = null, convYear = '2026';
     let soundEnabled = localStorage.getItem(SOUND_KEY) !== 'off', tickEnabled = localStorage.getItem(TICK_KEY) !== 'off', tickStep = 0, audioCtx = null;
     const sessionFiles = new Map();
+
+    // Supabase Realtime Chat state
+    let chatChannel = null, chatRoomCache = new Map();
 
     const formatBytes = (b) => { if (!b) return '0 B'; const u = ['B', 'KB', 'MB', 'GB'], i = Math.min(3, Math.floor(Math.log(b) / Math.log(1024))); return `${(b / Math.pow(1024, i)).toFixed(i >= 2 ? 2 : 0)} ${u[i]}`; };
     const escapeHtml = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -965,7 +969,7 @@
     const getScores = () => { try { return JSON.parse(localStorage.getItem(key('scores')) || '[]'); } catch { return []; } };
     const getChats = () => { try { return JSON.parse(localStorage.getItem(CHAT_KEY) || '{}'); } catch { return {}; } };
     const getRoomChats = (r) => Array.isArray(getChats()[r]) ? getChats()[r] : [];
-    const appendRoomChat = (r, m) => { const map = { ...getChats() }; map[r] = [...(map[r] || []), m].slice(-60); localStorage.setItem(CHAT_KEY, JSON.stringify(map)); };
+    const appendRoomChat = (r, m) => { const map = { ...getChats() }; map[r] = [...(map[r] || []), m].slice(-80); localStorage.setItem(CHAT_KEY, JSON.stringify(map)); };
     const getCheckins = () => { try { return JSON.parse(localStorage.getItem(key('checkins')) || '[]'); } catch { return []; } };
     const getLastCheckinTs = () => Math.max(0, Number(localStorage.getItem(key('checkin_last_ts')) || 0));
     const getCheckinRemainingMs = () => { const t = getLastCheckinTs(); return t ? Math.max(0, CHECKIN_COOLDOWN_MS - (Date.now() - t)) : 0; };
@@ -1108,8 +1112,102 @@
     function renderUploadedFiles() { const box = document.getElementById('uploaded-file-list'), items = Array.from(sessionFiles.values()); box.innerHTML = items.length ? items.map(f => `<div class="file-row"><div><strong>${escapeHtml(f.name)}</strong> <span class="mono" style="font-size:11.5px; color:var(--muted);">${formatBytes(f.size)}</span></div><div style="display:flex; gap:6px;"><a class="btn btn-soft" href="${f.url}" download="${escapeHtml(f.name)}" style="text-decoration:none;">Tải về</a><button class="btn btn-danger" type="button" data-del-file="${escapeHtml(f.id)}">Xóa</button></div></div>`).join('') : '<div style="color:var(--muted); font-size:13px;">Chưa có file.</div>'; box.querySelectorAll('[data-del-file]').forEach(b => b.addEventListener('click', () => { const cur = sessionFiles.get(b.dataset.delFile); if (cur?.url) URL.revokeObjectURL(cur.url); sessionFiles.delete(b.dataset.delFile); renderUploadedFiles(); })); }
     function handleUserFileUpload(file) { if (!file) return; if (file.size > MAX_FILE_BYTES) { document.getElementById('upload-status').textContent = `Vượt quá 1 GB: ${formatBytes(file.size)}`; showToast('File > 1 GB!'); return; } const id = `${Date.now()}`, url = URL.createObjectURL(file); sessionFiles.set(id, { id, name: file.name, size: file.size, url }); document.getElementById('upload-progress').style.display = 'block'; document.getElementById('upload-progress-bar').style.width = '100%'; document.getElementById('upload-status').textContent = `Đã tải: ${file.name} (${formatBytes(file.size)})`; renderUploadedFiles(); }
 
+    // Supabase Realtime Chat helpers
+    function setChatSyncPill(text, isLive = false) {
+      const pill = document.getElementById('chat-room-pill');
+      if (!pill) return;
+      pill.textContent = `Phòng: ${getRoomCode()} • ${text}`;
+      pill.style.borderColor = isLive ? 'rgba(34, 197, 94, 0.6)' : '';
+      pill.style.color = isLive ? '#86efac' : '';
+    }
+    function saveRoomCache(room, list) { const map = { ...getChats() }; map[room] = list.slice(-80); localStorage.setItem(CHAT_KEY, JSON.stringify(map)); }
+    function normalizeMsg(row) {
+      return {
+        id: row.id ?? `${row.ts || Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+        sender: String(row.sender || 'Học viên').slice(0, 40),
+        text: String(row.text || '').slice(0, 500),
+        time: row.time || new Date(Number(row.ts) || Date.now()).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }),
+        ts: Number(row.ts) || Date.now()
+      };
+    }
+    async function bindRealtimeChat(room) {
+      const cleanRoom = (room || 'CHUNG').trim().toUpperCase() || 'CHUNG';
+      if (chatChannel) {
+        await sbClient.removeChannel(chatChannel);
+        chatChannel = null;
+      }
+      chatRoomCache.set(cleanRoom, getRoomChats(cleanRoom));
+      renderChat();
+      setChatSyncPill('Đang kết nối...', false);
+
+      const { data, error } = await sbClient
+        .from(SUPABASE_TABLE)
+        .select('id, room_code, sender, text, time, ts')
+        .eq('room_code', cleanRoom)
+        .order('ts', { ascending: true })
+        .limit(80);
+
+      if (error) {
+        console.warn('Supabase chat load error:', error.message);
+        setChatSyncPill('Lỗi quyền/bảng (Offline)', false);
+        return;
+      }
+
+      const initial = (data || []).map(normalizeMsg);
+      chatRoomCache.set(cleanRoom, initial);
+      saveRoomCache(cleanRoom, initial);
+      setChatSyncPill('Live', true);
+      if (getRoomCode() === cleanRoom) renderChat();
+
+      chatChannel = sbClient
+        .channel(`chat:${cleanRoom}`)
+        .on(
+          'postgres_changes',
+          { event: 'INSERT', schema: 'public', table: SUPABASE_TABLE, filter: `room_code=eq.${cleanRoom}` },
+          (payload) => {
+            const msg = normalizeMsg(payload.new);
+            const cur = chatRoomCache.get(cleanRoom) || [];
+            if (cur.some(m => String(m.id) === String(msg.id))) return;
+            const next = [...cur, msg].sort((a, b) => (a.ts || 0) - (b.ts || 0)).slice(-80);
+            chatRoomCache.set(cleanRoom, next);
+            saveRoomCache(cleanRoom, next);
+            setChatSyncPill('Live', true);
+            if (getRoomCode() === cleanRoom) renderChat();
+          }
+        )
+        .subscribe((status) => {
+          if (status === 'SUBSCRIBED') setChatSyncPill('Live', true);
+        });
+    }
+    async function sendRealtimeChat(text) {
+      const room = getRoomCode(), cleanText = String(text || '').trim().slice(0, 500);
+      if (!cleanText) return;
+      const now = Date.now();
+      const payload = {
+        room_code: room,
+        sender: currentUser?.name || 'Học viên',
+        sender_id: currentUser?.id || 'guest',
+        text: cleanText,
+        time: new Date(now).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }),
+        ts: now
+      };
+      const { error } = await sbClient.from(SUPABASE_TABLE).insert(payload);
+      if (error) {
+        appendRoomChat(room, normalizeMsg(payload));
+        setChatSyncPill('Cache tạm', false);
+        renderChat();
+        showToast(`Chưa gửi được: ${error.message}`);
+        return;
+      }
+      setChatSyncPill('Live', true);
+    }
+
     function renderRoomStatus() { const r = getRoomCode(); document.getElementById('room-input').value = r === 'CHUNG' ? '' : r; document.getElementById('room-status').textContent = `Phòng: ${r}`; }
-    function renderChat() { const r = getRoomCode(); document.getElementById('chat-room-pill').textContent = `Phòng: ${r}`; const list = getRoomChats(r), box = document.getElementById('chat-messages'); box.innerHTML = list.length ? list.map(m => `<div class="chat-msg"><div class="chat-meta">${escapeHtml(m.sender)} • ${escapeHtml(m.time)}</div><div>${escapeHtml(m.text)}</div></div>`).join('') : '<div style="color:var(--muted); font-size:13px;">Chưa có tin nhắn.</div>'; box.scrollTop = box.scrollHeight; }
+    function renderChat() {
+      const r = getRoomCode(), list = chatRoomCache.get(r) || getRoomChats(r), box = document.getElementById('chat-messages');
+      box.innerHTML = list.length ? list.map(m => `<div class="chat-msg"><div class="chat-meta">${escapeHtml(m.sender)} • ${escapeHtml(m.time)}</div><div>${escapeHtml(m.text)}</div></div>`).join('') : '<div style="color:var(--muted); font-size:13px;">Chưa có tin nhắn trong phòng này.</div>';
+      box.scrollTop = box.scrollHeight;
+    }
     function renderProfile() { const c = getSelectedCombo(); document.getElementById('profile-name').textContent = currentUser?.name || 'Học viên'; document.getElementById('profile-email').textContent = `Hỗ trợ Gmail Admin: ${ADMIN_GMAIL}`; document.getElementById('profile-combo').textContent = `Tổ hợp: ${c.code} • Mục tiêu ${getComboTarget()}/450`; renderGamify(); const sc = getScores(); document.getElementById('history-list').innerHTML = sc.length ? sc.map(s => `<div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid var(--border);"><span>${escapeHtml(s.subject)}</span><strong>${s.score150}/150</strong></div>`).join('') : 'Chưa có bài nộp.'; }
 
     function switchPage(page) {
@@ -1123,13 +1221,13 @@
       if (page === 'notes') loadNotes();
       if (page === 'timer') focusSyncRanks();
       if (page === 'room') renderRoomStatus();
-      if (page === 'chat') renderChat();
+      if (page === 'chat') { bindRealtimeChat(getRoomCode()); renderChat(); }
       if (page === 'files') renderUploadedFiles();
       if (page === 'support') renderSupportPage();
       if (page === 'profile') renderProfile();
     }
 
-    function enterApp(userObj) { currentUser = userObj; loadDraftForSubject(activeSubjectId); document.getElementById('hero-title').textContent = `Xin chào, ${currentUser.name}`; authView.style.display = 'none'; appShell.style.display = 'block'; renderGamify(); renderQuests(); renderSubjects(); renderGoals(); syncConverterFromGoals(); convertScores(false); renderRoomStatus(); renderPractice(); loadNotes(); paintFocus(); renderChat(); renderUploadedFiles(); renderSupportPage(); renderProfile(); }
+    function enterApp(userObj) { currentUser = userObj; loadDraftForSubject(activeSubjectId); document.getElementById('hero-title').textContent = `Xin chào, ${currentUser.name}`; authView.style.display = 'none'; appShell.style.display = 'block'; renderGamify(); renderQuests(); renderSubjects(); renderGoals(); syncConverterFromGoals(); convertScores(false); renderRoomStatus(); renderPractice(); loadNotes(); paintFocus(); bindRealtimeChat(getRoomCode()); renderUploadedFiles(); renderSupportPage(); renderProfile(); }
 
     function setAuthMode(mode) { authMode = mode; document.getElementById('tab-login').classList.toggle('active', mode === 'login'); document.getElementById('tab-register').classList.toggle('active', mode === 'register'); document.getElementById('auth-password').setAttribute('autocomplete', mode === 'login' ? 'current-password' : 'new-password'); document.getElementById('btn-auth-submit').textContent = mode === 'login' ? 'Đăng nhập' : 'Tạo tài khoản'; authStatus.textContent = mode === 'login' ? 'Nhập đúng tên và mật khẩu đã tạo rồi bấm Đăng nhập.' : 'Tạo tài khoản mới: nhập tên + mật khẩu rồi bấm Tạo tài khoản.'; }
     document.getElementById('tab-login').addEventListener('click', () => setAuthMode('login'));
@@ -1146,7 +1244,7 @@
         localStorage.setItem(SESSION_KEY, norm); enterApp(accounts[norm]); showToast(`Chào ${accounts[norm].name}`);
       } catch (err) { authStatus.textContent = `Lỗi đăng nhập: ${err?.message || 'Bộ nhớ lỗi.'}`; }
     });
-    document.getElementById('btn-logout').addEventListener('click', () => { localStorage.removeItem(SESSION_KEY); currentUser = null; appShell.style.display = 'none'; authView.style.display = 'grid'; setAuthMode('login'); });
+    document.getElementById('btn-logout').addEventListener('click', async () => { if (chatChannel) { await sbClient.removeChannel(chatChannel); chatChannel = null; } localStorage.removeItem(SESSION_KEY); currentUser = null; appShell.style.display = 'none'; authView.style.display = 'grid'; setAuthMode('login'); });
 
     noteFields.forEach(k => document.getElementById(`note-${k}`).addEventListener('input', () => saveNotes('Đã lưu nháp')));
     document.getElementById('btn-note-save').addEventListener('click', () => saveNotes('Đã lưu toàn bộ sổ ghi chú'));
@@ -1207,8 +1305,8 @@
     document.getElementById('btn-reset-quiz').addEventListener('click', () => { answers = {}; flags = {}; graded = false; renderPractice(); });
     document.getElementById('btn-submit-quiz').addEventListener('click', () => submitQuiz(false));
     document.getElementById('btn-download-exam-sample').addEventListener('click', () => { const blob = new Blob([JSON.stringify(EXAM_SAMPLE_PACK, null, 2)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'de-vsat-mau.json'; a.click(); });
-    document.getElementById('btn-join-room').addEventListener('click', () => { setRoomCode(document.getElementById('room-input').value); renderRoomStatus(); renderSubjects(); renderChat(); });
-    document.getElementById('chat-form').addEventListener('submit', e => { e.preventDefault(); const inp = document.getElementById('chat-input'), text = inp.value.trim(); if (!text) return; appendRoomChat(getRoomCode(), { sender: currentUser?.name || 'Học viên', time: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }), text }); inp.value = ''; renderChat(); });
+    document.getElementById('btn-join-room').addEventListener('click', () => { setRoomCode(document.getElementById('room-input').value); renderRoomStatus(); renderSubjects(); bindRealtimeChat(getRoomCode()); });
+    document.getElementById('chat-form').addEventListener('submit', async (e) => { e.preventDefault(); const inp = document.getElementById('chat-input'), text = inp.value.trim(); if (!text) return; inp.value = ''; await sendRealtimeChat(text); });
     const dz = document.getElementById('file-dropzone'), fi = document.getElementById('user-file-input');
     dz.addEventListener('click', () => fi.click());
     fi.addEventListener('change', () => { if (fi.files?.[0]) handleUserFileUpload(fi.files[0]); fi.value = ''; });
@@ -1233,80 +1331,41 @@
       fxCanvas.height = Math.floor(window.innerHeight * dpr);
       if (fxCtx) fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
-
     function spawnMeteor(forcePos = false) {
       const w = window.innerWidth, h = window.innerHeight;
-      const themes = [
-        { head: '#ffffff', mid: '#38bdf8', tail: '#818cf8' },
-        { head: '#fef9c3', mid: '#facc15', tail: '#f472b6' },
-        { head: '#ecfeff', mid: '#2dd4bf', tail: '#6366f1' }
-      ];
-      const th = themes[Math.floor(Math.random() * themes.length)];
-      const speed = (9 + Math.random() * 6.5) * fxSpeed;
-      const angle = 0.56 + (Math.random() - 0.5) * 0.16;
+      const themes = [{ head: '#ffffff', mid: '#38bdf8', tail: '#818cf8' }, { head: '#fef9c3', mid: '#facc15', tail: '#f472b6' }, { head: '#ecfeff', mid: '#2dd4bf', tail: '#6366f1' }];
+      const th = themes[Math.floor(Math.random() * themes.length)], speed = (9 + Math.random() * 6.5) * fxSpeed, angle = 0.56 + (Math.random() - 0.5) * 0.16;
       fxMeteors.push({ x: forcePos ? Math.random() * w * 0.9 : Math.random() * w * 1.15, y: forcePos ? Math.random() * h * 0.45 : -40 - Math.random() * 140, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, len: 130 + Math.random() * 120, life: 1, th });
     }
-
     function spawnFirework3D(cx = null, cy = null) {
-      const x = cx ?? (90 + Math.random() * Math.max(120, window.innerWidth - 180));
-      const y = cy ?? (80 + Math.random() * Math.max(120, window.innerHeight * 0.46));
-      const palette = ['#facc15', '#38bdf8', '#f472b6', '#4ade80', '#c084fc', '#fb7185'];
-      const c1 = palette[Math.floor(Math.random() * palette.length)];
-      const c2 = palette[Math.floor(Math.random() * palette.length)];
+      const x = cx ?? (90 + Math.random() * Math.max(120, window.innerWidth - 180)), y = cy ?? (80 + Math.random() * Math.max(120, window.innerHeight * 0.46));
+      const palette = ['#facc15', '#38bdf8', '#f472b6', '#4ade80', '#c084fc', '#fb7185'], c1 = palette[Math.floor(Math.random() * palette.length)], c2 = palette[Math.floor(Math.random() * palette.length)];
       fxShockwaves.push({ x, y, r: 4, maxR: 72, life: 0.85, color: c1 });
-      for (let i = 0; i < 36; i++) {
-        const ang = (Math.PI * 2 * i) / 36, spd = (i % 2 === 0 ? 3.8 : 2.1) * (0.75 + Math.random() * 0.5);
-        fxSparks.push({ x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, life: 1.1, color: i % 2 === 0 ? c1 : c2, trail: true });
-      }
+      for (let i = 0; i < 36; i++) { const ang = (Math.PI * 2 * i) / 36, spd = (i % 2 === 0 ? 3.8 : 2.1) * (0.75 + Math.random() * 0.5); fxSparks.push({ x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, life: 1.1, color: i % 2 === 0 ? c1 : c2, trail: true }); }
     }
-
     function makeParticle(mode, randomY = true) {
       const w = window.innerWidth, h = window.innerHeight;
       if (mode === 'meteor') return { x: Math.random() * w, y: Math.random() * h, r: 0.8 + Math.random() * 2.3, phase: Math.random() * Math.PI * 2, speed: 0.03 + Math.random() * 0.05, color: Math.random() > 0.35 ? '#e0f2fe' : '#fde047' };
       if (mode === 'neonrain') { const near = Math.random() > 0.45; return { x: Math.random() * w, y: randomY ? Math.random() * h : -40, len: near ? 28 + Math.random() * 22 : 14 + Math.random() * 12, vx: near ? -2.2 : -1.1, vy: near ? 14 + Math.random() * 5 : 8 + Math.random() * 4, color: Math.random() > 0.5 ? '#38bdf8' : '#c084fc', alpha: near ? 0.85 : 0.38 }; }
       if (mode === 'fireflies') return { x: Math.random() * w, y: Math.random() * h, r: 2.2 + Math.random() * 3.2, vx: (Math.random() - 0.5) * 0.75, vy: (Math.random() - 0.5) * 0.75, phase: Math.random() * Math.PI * 2, color: Math.random() > 0.3 ? '#fde047' : '#4ade80' };
       if (mode === 'bubbles') return { x: Math.random() * w, y: randomY ? Math.random() * h : h + 30, r: 10 + Math.random() * 20, vx: (Math.random() - 0.5) * 0.8, vy: -(1 + Math.random() * 1.7), sway: Math.random() * Math.PI * 2, hue: Math.floor(Math.random() * 360) };
-      const palette = mode === 'leaves' ? ['#22c55e', '#84cc16', '#eab308', '#f97316']
-        : mode === 'blossom' ? ['#f472b6', '#fbcfe8', '#fde047', '#fb7185']
-        : mode === 'tet' ? ['#ef4444', '#facc15', '#fb7185', '#fef08a']
-        : ['#f8fafc', '#e2e8f0', '#bae6fd'];
+      const palette = mode === 'leaves' ? ['#22c55e', '#84cc16', '#eab308', '#f97316'] : mode === 'blossom' ? ['#f472b6', '#fbcfe8', '#fde047', '#fb7185'] : mode === 'tet' ? ['#ef4444', '#facc15', '#fb7185', '#fef08a'] : ['#f8fafc', '#e2e8f0', '#bae6fd'];
       return { x: Math.random() * w, y: randomY ? Math.random() * h : -20 - Math.random() * 60, r: mode === 'snow' ? 3.5 + Math.random() * 4 : 5.5 + Math.random() * 5, vx: (Math.random() - 0.5) * 1.1, vy: mode === 'snow' ? 0.8 + Math.random() * 1.3 : 1.1 + Math.random() * 1.9, rot: Math.random() * Math.PI * 2, vr: (Math.random() - 0.5) * 0.08, flip: Math.random() * Math.PI * 2, color: palette[Math.floor(Math.random() * palette.length)] };
     }
-
-    function drawFourStar(ctx, x, y, r, alpha, color) {
-      ctx.save(); ctx.translate(x, y); ctx.globalAlpha = alpha; ctx.fillStyle = color; ctx.beginPath();
-      for (let i = 0; i < 8; i++) { const rad = i % 2 === 0 ? r * 2.2 : r * 0.55, a = (Math.PI * i) / 4; if (i === 0) ctx.moveTo(Math.cos(a) * rad, Math.sin(a) * rad); else ctx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad); }
-      ctx.closePath(); ctx.fill(); ctx.restore();
-    }
-
-    function drawPetalFlower(ctx, r, color) {
-      ctx.fillStyle = color;
-      for (let i = 0; i < 5; i++) { ctx.save(); ctx.rotate((Math.PI * 2 * i) / 5); ctx.beginPath(); ctx.ellipse(0, -r * 0.65, r * 0.36, r * 0.65, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
-      ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(0, 0, r * 0.24, 0, Math.PI * 2); ctx.fill();
-    }
-
-    function drawSnowCrystal(ctx, r) {
-      ctx.strokeStyle = '#e0f2fe'; ctx.lineWidth = 1.4;
-      for (let i = 0; i < 3; i++) { ctx.save(); ctx.rotate((Math.PI * i) / 3); ctx.beginPath(); ctx.moveTo(-r, 0); ctx.lineTo(r, 0); ctx.moveTo(r * 0.5, -r * 0.35); ctx.lineTo(r * 0.8, 0); ctx.lineTo(r * 0.5, r * 0.35); ctx.moveTo(-r * 0.5, -r * 0.35); ctx.lineTo(-r * 0.8, 0); ctx.lineTo(-r * 0.5, r * 0.35); ctx.stroke(); ctx.restore(); }
-    }
-
+    function drawFourStar(ctx, x, y, r, alpha, color) { ctx.save(); ctx.translate(x, y); ctx.globalAlpha = alpha; ctx.fillStyle = color; ctx.beginPath(); for (let i = 0; i < 8; i++) { const rad = i % 2 === 0 ? r * 2.2 : r * 0.55, a = (Math.PI * i) / 4; if (i === 0) ctx.moveTo(Math.cos(a) * rad, Math.sin(a) * rad); else ctx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad); } ctx.closePath(); ctx.fill(); ctx.restore(); }
+    function drawPetalFlower(ctx, r, color) { ctx.fillStyle = color; for (let i = 0; i < 5; i++) { ctx.save(); ctx.rotate((Math.PI * 2 * i) / 5); ctx.beginPath(); ctx.ellipse(0, -r * 0.65, r * 0.36, r * 0.65, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore(); } ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(0, 0, r * 0.24, 0, Math.PI * 2); ctx.fill(); }
+    function drawSnowCrystal(ctx, r) { ctx.strokeStyle = '#e0f2fe'; ctx.lineWidth = 1.4; for (let i = 0; i < 3; i++) { ctx.save(); ctx.rotate((Math.PI * i) / 3); ctx.beginPath(); ctx.moveTo(-r, 0); ctx.lineTo(r, 0); ctx.moveTo(r * 0.5, -r * 0.35); ctx.lineTo(r * 0.8, 0); ctx.lineTo(r * 0.5, r * 0.35); ctx.moveTo(-r * 0.5, -r * 0.35); ctx.lineTo(-r * 0.8, 0); ctx.lineTo(-r * 0.5, r * 0.35); ctx.stroke(); ctx.restore(); } }
     function syncFxUi() {
       document.querySelectorAll('#fx-card-grid .fx-card').forEach(card => card.classList.toggle('active', card.dataset.fx === fxMode));
-      if (fxDensityInput) fxDensityInput.value = String(fxDensity);
-      if (fxDensityVal) fxDensityVal.textContent = String(fxDensity);
-      if (fxSpeedInput) fxSpeedInput.value = String(fxSpeed);
-      if (fxSpeedVal) fxSpeedVal.textContent = `${fxSpeed.toFixed(1)}x`;
+      if (fxDensityInput) fxDensityInput.value = String(fxDensity); if (fxDensityVal) fxDensityVal.textContent = String(fxDensity);
+      if (fxSpeedInput) fxSpeedInput.value = String(fxSpeed); if (fxSpeedVal) fxSpeedVal.textContent = `${fxSpeed.toFixed(1)}x`;
       const labels = { off: 'Đang tắt', meteor: 'Sao băng Pro Max', fireworks3d: 'Pháo hoa 3D Max', neonrain: 'Mưa neon Max', fireflies: 'Đom đóm Max', bubbles: 'Bong bóng Max', leaves: 'Lá rơi Max', blossom: 'Hoa mai / đào Max', tet: 'Tết rực rỡ Max', snow: 'Tuyết rơi Max' };
       if (fxStatusPill) fxStatusPill.textContent = labels[fxMode] || 'Đang tắt';
-      document.body.classList.toggle('tet-active', fxMode === 'tet');
-      if (tetBanner) tetBanner.classList.toggle('show', fxMode === 'tet');
+      document.body.classList.toggle('tet-active', fxMode === 'tet'); if (tetBanner) tetBanner.classList.toggle('show', fxMode === 'tet');
     }
-
     function renderFxFrame() {
       if (!fxCtx || fxMode === 'off') { fxRaf = null; return; }
-      const w = window.innerWidth, h = window.innerHeight;
-      fxCtx.clearRect(0, 0, w, h);
-
+      const w = window.innerWidth, h = window.innerHeight; fxCtx.clearRect(0, 0, w, h);
       if (fxMode === 'meteor') {
         for (const s of fxParticles) { s.phase += s.speed * fxSpeed; const alpha = 0.25 + 0.75 * Math.abs(Math.sin(s.phase)); if (s.r > 1.7) drawFourStar(fxCtx, s.x, s.y, s.r * 0.85, alpha * 0.85, s.color); else { fxCtx.globalAlpha = alpha; fxCtx.fillStyle = s.color; fxCtx.beginPath(); fxCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2); fxCtx.fill(); } }
         if (Math.random() < 0.085 * fxSpeed && fxMeteors.length < 9) spawnMeteor(false);
@@ -1322,52 +1381,22 @@
       } else if (fxMode === 'neonrain') {
         if (Math.random() < 0.004 * fxSpeed) fxLightning = 0.22;
         if (fxLightning > 0) { fxCtx.fillStyle = `rgba(186, 230, 253, ${fxLightning})`; fxCtx.fillRect(0, 0, w, h); fxLightning -= 0.025; }
-        for (const p of fxParticles) {
-          fxCtx.save(); fxCtx.strokeStyle = p.color; fxCtx.globalAlpha = p.alpha; fxCtx.lineWidth = p.alpha > 0.6 ? 1.8 : 1.1;
-          fxCtx.beginPath(); fxCtx.moveTo(p.x, p.y); fxCtx.lineTo(p.x + p.vx * 2.4, p.y + p.len); fxCtx.stroke(); fxCtx.restore();
-          p.x += p.vx * fxSpeed; p.y += p.vy * fxSpeed;
-          if (p.y > h) { fxRipples.push({ x: p.x, y: h - 4, r: 2, life: 0.75, color: p.color }); Object.assign(p, makeParticle('neonrain', false)); }
-        }
+        for (const p of fxParticles) { fxCtx.save(); fxCtx.strokeStyle = p.color; fxCtx.globalAlpha = p.alpha; fxCtx.lineWidth = p.alpha > 0.6 ? 1.8 : 1.1; fxCtx.beginPath(); fxCtx.moveTo(p.x, p.y); fxCtx.lineTo(p.x + p.vx * 2.4, p.y + p.len); fxCtx.stroke(); fxCtx.restore(); p.x += p.vx * fxSpeed; p.y += p.vy * fxSpeed; if (p.y > h) { fxRipples.push({ x: p.x, y: h - 4, r: 2, life: 0.75, color: p.color }); Object.assign(p, makeParticle('neonrain', false)); } }
         for (let i = fxRipples.length - 1; i >= 0; i--) { const rp = fxRipples[i]; fxCtx.save(); fxCtx.globalAlpha = rp.life; fxCtx.strokeStyle = rp.color; fxCtx.beginPath(); fxCtx.ellipse(rp.x, rp.y, rp.r * 2.4, rp.r * 0.55, 0, 0, Math.PI * 2); fxCtx.stroke(); fxCtx.restore(); rp.r += 1.6; rp.life -= 0.05; if (rp.life <= 0) fxRipples.splice(i, 1); }
       } else if (fxMode === 'fireflies') {
-        for (let i = 0; i < fxParticles.length; i++) {
-          const p = fxParticles[i]; p.phase += 0.04 * fxSpeed; p.x += (p.vx + Math.sin(p.phase) * 0.35) * fxSpeed; p.y += (p.vy + Math.cos(p.phase) * 0.35) * fxSpeed;
-          if (p.x < 0) p.x = w; if (p.x > w) p.x = 0; if (p.y < 0) p.y = h; if (p.y > h) p.y = 0;
-          for (let j = i + 1; j < fxParticles.length; j++) { const q = fxParticles[j], d = Math.hypot(p.x - q.x, p.y - q.y); if (d < 110) { fxCtx.save(); fxCtx.strokeStyle = 'rgba(253, 224, 71, 0.16)'; fxCtx.lineWidth = 1; fxCtx.beginPath(); fxCtx.moveTo(p.x, p.y); fxCtx.lineTo(q.x, q.y); fxCtx.stroke(); fxCtx.restore(); } }
-          const a = 0.28 + 0.72 * Math.abs(Math.sin(p.phase)), g = fxCtx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 4.2); g.addColorStop(0, p.color); g.addColorStop(1, 'rgba(0,0,0,0)');
-          fxCtx.save(); fxCtx.globalAlpha = a; fxCtx.fillStyle = g; fxCtx.beginPath(); fxCtx.arc(p.x, p.y, p.r * 4.2, 0, Math.PI * 2); fxCtx.fill(); fxCtx.restore();
-        }
+        for (let i = 0; i < fxParticles.length; i++) { const p = fxParticles[i]; p.phase += 0.04 * fxSpeed; p.x += (p.vx + Math.sin(p.phase) * 0.35) * fxSpeed; p.y += (p.vy + Math.cos(p.phase) * 0.35) * fxSpeed; if (p.x < 0) p.x = w; if (p.x > w) p.x = 0; if (p.y < 0) p.y = h; if (p.y > h) p.y = 0; for (let j = i + 1; j < fxParticles.length; j++) { const q = fxParticles[j], d = Math.hypot(p.x - q.x, p.y - q.y); if (d < 110) { fxCtx.save(); fxCtx.strokeStyle = 'rgba(253, 224, 71, 0.16)'; fxCtx.lineWidth = 1; fxCtx.beginPath(); fxCtx.moveTo(p.x, p.y); fxCtx.lineTo(q.x, q.y); fxCtx.stroke(); fxCtx.restore(); } } const a = 0.28 + 0.72 * Math.abs(Math.sin(p.phase)), g = fxCtx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 4.2); g.addColorStop(0, p.color); g.addColorStop(1, 'rgba(0,0,0,0)'); fxCtx.save(); fxCtx.globalAlpha = a; fxCtx.fillStyle = g; fxCtx.beginPath(); fxCtx.arc(p.x, p.y, p.r * 4.2, 0, Math.PI * 2); fxCtx.fill(); fxCtx.restore(); }
       } else if (fxMode === 'bubbles') {
-        for (const p of fxParticles) {
-          p.sway += 0.03 * fxSpeed; p.hue = (p.hue + 0.8) % 360; p.x += (p.vx + Math.sin(p.sway) * 0.65) * fxSpeed; p.y += p.vy * fxSpeed;
-          if (p.y < -p.r * 2) Object.assign(p, makeParticle('bubbles', false));
-          fxCtx.save(); fxCtx.strokeStyle = `hsla(${p.hue}, 90%, 72%, 0.82)`; fxCtx.fillStyle = `hsla(${p.hue}, 90%, 65%, 0.12)`; fxCtx.lineWidth = 1.8;
-          fxCtx.beginPath(); fxCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2); fxCtx.fill(); fxCtx.stroke();
-          fxCtx.fillStyle = 'rgba(255,255,255,0.5)'; fxCtx.beginPath(); fxCtx.arc(p.x - p.r * 0.34, p.y - p.r * 0.34, p.r * 0.2, 0, Math.PI * 2); fxCtx.fill(); fxCtx.restore();
-        }
-      } else if (fxMode === 'fireworks3d') {
-        if (Math.random() < 0.05 * fxSpeed && fxSparks.length < 360) spawnFirework3D();
-      } else {
+        for (const p of fxParticles) { p.sway += 0.03 * fxSpeed; p.hue = (p.hue + 0.8) % 360; p.x += (p.vx + Math.sin(p.sway) * 0.65) * fxSpeed; p.y += p.vy * fxSpeed; if (p.y < -p.r * 2) Object.assign(p, makeParticle('bubbles', false)); fxCtx.save(); fxCtx.strokeStyle = `hsla(${p.hue}, 90%, 72%, 0.82)`; fxCtx.fillStyle = `hsla(${p.hue}, 90%, 65%, 0.12)`; fxCtx.lineWidth = 1.8; fxCtx.beginPath(); fxCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2); fxCtx.fill(); fxCtx.stroke(); fxCtx.fillStyle = 'rgba(255,255,255,0.5)'; fxCtx.beginPath(); fxCtx.arc(p.x - p.r * 0.34, p.y - p.r * 0.34, p.r * 0.2, 0, Math.PI * 2); fxCtx.fill(); fxCtx.restore(); }
+      } else if (fxMode === 'fireworks3d') { if (Math.random() < 0.05 * fxSpeed && fxSparks.length < 360) spawnFirework3D(); }
+      else {
         const gust = Math.sin(Date.now() * 0.0012) * 0.55;
-        for (const p of fxParticles) {
-          p.flip += 0.06 * fxSpeed; p.x += (p.vx + gust + Math.sin(p.rot) * 0.35) * fxSpeed; p.y += p.vy * fxSpeed; p.rot += p.vr * fxSpeed;
-          if (p.y > h + 30 || p.x < -50 || p.x > w + 50) Object.assign(p, makeParticle(fxMode, false));
-          fxCtx.save(); fxCtx.translate(p.x, p.y); fxCtx.rotate(p.rot); fxCtx.scale(0.35 + 0.65 * Math.abs(Math.cos(p.flip)), 1); fxCtx.globalAlpha = 0.92;
-          if (fxMode === 'snow') drawSnowCrystal(fxCtx, p.r * 1.35);
-          else if (fxMode === 'blossom') drawPetalFlower(fxCtx, p.r * 1.25, p.color);
-          else if (fxMode === 'leaves') { fxCtx.fillStyle = p.color; fxCtx.beginPath(); fxCtx.ellipse(0, 0, p.r * 1.15, p.r * 0.55, 0, 0, Math.PI * 2); fxCtx.fill(); fxCtx.strokeStyle = 'rgba(255,255,255,0.35)'; fxCtx.beginPath(); fxCtx.moveTo(-p.r, 0); fxCtx.lineTo(p.r, 0); fxCtx.stroke(); }
-          else { if (Math.random() < 0.15) drawPetalFlower(fxCtx, p.r * 1.1, '#facc15'); else { fxCtx.fillStyle = p.color; fxCtx.fillRect(-p.r * 0.8, -p.r * 0.4, p.r * 1.6, p.r * 0.8); } }
-          fxCtx.restore();
-        }
+        for (const p of fxParticles) { p.flip += 0.06 * fxSpeed; p.x += (p.vx + gust + Math.sin(p.rot) * 0.35) * fxSpeed; p.y += p.vy * fxSpeed; p.rot += p.vr * fxSpeed; if (p.y > h + 30 || p.x < -50 || p.x > w + 50) Object.assign(p, makeParticle(fxMode, false)); fxCtx.save(); fxCtx.translate(p.x, p.y); fxCtx.rotate(p.rot); fxCtx.scale(0.35 + 0.65 * Math.abs(Math.cos(p.flip)), 1); fxCtx.globalAlpha = 0.92; if (fxMode === 'snow') drawSnowCrystal(fxCtx, p.r * 1.35); else if (fxMode === 'blossom') drawPetalFlower(fxCtx, p.r * 1.25, p.color); else if (fxMode === 'leaves') { fxCtx.fillStyle = p.color; fxCtx.beginPath(); fxCtx.ellipse(0, 0, p.r * 1.15, p.r * 0.55, 0, 0, Math.PI * 2); fxCtx.fill(); fxCtx.strokeStyle = 'rgba(255,255,255,0.35)'; fxCtx.beginPath(); fxCtx.moveTo(-p.r, 0); fxCtx.lineTo(p.r, 0); fxCtx.stroke(); } else { if (Math.random() < 0.15) drawPetalFlower(fxCtx, p.r * 1.1, '#facc15'); else { fxCtx.fillStyle = p.color; fxCtx.fillRect(-p.r * 0.8, -p.r * 0.4, p.r * 1.6, p.r * 0.8); } } fxCtx.restore(); }
         if (fxMode === 'tet' && Math.random() < 0.032 * fxSpeed) spawnFirework3D();
       }
-
       for (let i = fxShockwaves.length - 1; i >= 0; i--) { const sw = fxShockwaves[i]; fxCtx.save(); fxCtx.globalAlpha = sw.life * 0.7; fxCtx.strokeStyle = sw.color; fxCtx.lineWidth = 2; fxCtx.beginPath(); fxCtx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2); fxCtx.stroke(); fxCtx.restore(); sw.r += 3.2; sw.life -= 0.04; if (sw.life <= 0) fxShockwaves.splice(i, 1); }
       for (let i = fxSparks.length - 1; i >= 0; i--) { const s = fxSparks[i]; s.x += s.vx * fxSpeed; s.y += s.vy * fxSpeed; s.vy += 0.045; s.vx *= 0.985; s.life -= 0.018; if (s.life <= 0) { fxSparks.splice(i, 1); continue; } fxCtx.save(); fxCtx.globalAlpha = Math.max(0, s.life); fxCtx.fillStyle = s.color; fxCtx.beginPath(); fxCtx.arc(s.x, s.y, s.trail ? 2.9 : 2.2, 0, Math.PI * 2); fxCtx.fill(); fxCtx.restore(); }
-      fxCtx.globalAlpha = 1;
-      fxRaf = requestAnimationFrame(renderFxFrame);
+      fxCtx.globalAlpha = 1; fxRaf = requestAnimationFrame(renderFxFrame);
     }
-
     function applyFxMode(mode) {
       fxMode = mode || 'off'; localStorage.setItem(FX_KEY, fxMode); syncFxUi();
       cancelAnimationFrame(fxRaf); fxRaf = null; fxMeteors = []; fxSparks = []; fxRipples = []; fxShockwaves = []; fxLightning = 0;
@@ -1387,7 +1416,6 @@
       else if (fxMode === 'meteor') spawnMeteor(true);
       else spawnFirework3D(e.clientX, e.clientY);
     });
-
     window.addEventListener('resize', resizeFxCanvas);
     document.querySelectorAll('#fx-card-grid .fx-card').forEach(btn => btn.addEventListener('click', () => applyFxMode(btn.dataset.fx)));
     if (fxDensityInput) fxDensityInput.addEventListener('input', () => { fxDensity = Math.max(14, Math.min(80, Number(fxDensityInput.value) || 40)); localStorage.setItem(FX_DENSITY_KEY, String(fxDensity)); if (fxDensityVal) fxDensityVal.textContent = String(fxDensity); if (fxMode !== 'off') applyFxMode(fxMode); });
