@@ -200,7 +200,6 @@
     .ticket-badge.open { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
     .ticket-badge.doing { background: rgba(245, 158, 11, 0.2); color: #fde68a; }
     .ticket-badge.done { background: rgba(34, 197, 94, 0.2); color: #86efac; }
-    .admin-reply-box { margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: rgba(56, 189, 248, 0.12); border-left: 3px solid var(--cyan); font-size: 13px; }
 
     /* FX */
     .fx-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
@@ -215,8 +214,6 @@
     .exam-bar { position: sticky; top: 64px; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 12px 14px; margin-bottom: 12px; border-radius: 16px; border: 1px solid var(--border); background: var(--surface-2); backdrop-filter: blur(12px); }
     .exam-bar-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .exam-clock { padding: 7px 14px; border-radius: 12px; border: 1px solid var(--cyan); background: var(--surface); color: var(--cyan); font-size: 18px; font-weight: 800; min-width: 86px; text-align: center; }
-    .exam-clock.warn { border-color: var(--warn); color: var(--warn); }
-    .exam-clock.danger { border-color: var(--danger); color: var(--danger); }
     .exam-select { padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; font-size: 13px; font-weight: 700; }
     .q-nav { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; padding: 10px 12px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface-2); }
     .q-nav-btn { width: 32px; height: 32px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); font-size: 11px; font-weight: 800; cursor: pointer; }
@@ -226,11 +223,6 @@
     .flag-btn { border: 1px solid var(--border); background: var(--surface); color: var(--muted); border-radius: 999px; padding: 3px 10px; font-size: 11px; font-weight: 700; cursor: pointer; }
     .flag-btn.flagged { border-color: var(--warn); color: var(--warn); background: rgba(245, 158, 11, 0.16); }
     .breakdown-box { margin-top: 14px; padding: 14px; border-radius: 16px; border: 1px solid var(--border); background: var(--surface-2); }
-    .breakdown-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
-    @media (max-width: 700px) { .breakdown-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    .breakdown-cell { padding: 10px 12px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); }
-    .breakdown-cell strong { display: block; font-size: 15px; color: var(--strong); }
-    .breakdown-cell span { font-size: 11.5px; color: var(--muted); }
 
     /* Focus Clock & Rank */
     .vsat-clock-card { border-radius: 22px; padding: 20px; border: 1px solid rgba(168, 85, 247, 0.5); background: radial-gradient(circle at 20% 0%, rgba(56, 189, 248, 0.18), transparent 48%), #0b1128; color: #f8fafc; }
@@ -247,7 +239,6 @@
     .vsat-ring-time { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 33px; font-weight: 900; color: #38bdf8; }
     .vsat-presets, .vsat-actions { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
     .vsat-chip { padding: 7px 13px; border-radius: 999px; border: 1px solid rgba(148, 163, 184, 0.28); background: rgba(15, 23, 42, 0.7); color: #e2e8f0; font-size: 12px; font-weight: 700; cursor: pointer; }
-    .vsat-chip.active { border-color: #38bdf8; background: rgba(56, 189, 248, 0.2); color: #7dd3fc; }
     .rank-showcase { margin-top: 16px; padding: 14px; border-radius: 18px; background: rgba(15, 23, 42, 0.78); border: 1px solid rgba(168, 85, 247, 0.35); display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 
     .vsat-rank-modal { position: fixed; inset: 0; z-index: 95; display: none; place-items: center; padding: 16px; background: rgba(2, 6, 23, 0.78); backdrop-filter: blur(8px); }
@@ -292,14 +283,8 @@
     .tf-btns { display: flex; gap: 6px; }
     .tf-btn { padding: 7px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 12px; font-weight: 700; cursor: pointer; }
     .tf-btn.selected { border-color: var(--cyan); background: rgba(56, 189, 248, 0.22); color: var(--strong); }
-    .tf-btn.correct { border-color: var(--ok); background: rgba(34, 197, 94, 0.22); color: var(--ok); }
-    .tf-btn.wrong { border-color: var(--danger); background: rgba(244, 63, 94, 0.22); color: var(--danger); }
     .opt-btn { width: 100%; text-align: left; padding: 11px 14px; margin-top: 8px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-weight: 600; cursor: pointer; }
     .opt-btn.selected { border-color: var(--cyan); background: rgba(56, 189, 248, 0.16); }
-    .opt-btn.correct { border-color: var(--ok); background: rgba(34, 197, 94, 0.2); color: var(--ok); }
-    .opt-btn.wrong { border-color: var(--danger); background: rgba(244, 63, 94, 0.2); color: var(--danger); }
-    .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
-    .match-col { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; font-size: 13px; }
     .field-input { width: 100%; padding: 10px 13px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; }
 
     .chat-box { max-height: 360px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 12px; border-radius: 16px; background: var(--surface-2); margin-bottom: 12px; }
@@ -364,7 +349,7 @@
     </div>
   </div>
 
-  <!-- Auth: Tên + Mật khẩu (Đăng nhập đúng tài khoản đã tạo / Tạo tài khoản mới) -->
+  <!-- Auth: Tên + Mật khẩu -->
   <div id="auth-view" class="auth-wrap">
     <div class="auth-card">
       <div class="auth-top">
@@ -775,7 +760,7 @@
 
   <script type="module">
     const ADMIN_GMAIL = 'ttuanquoc21@gmail.com';
-    const SUPPORT_WEBHOOK_URL = ''; // Tùy chọn: dán endpoint FormSubmit/Web3Forms nếu muốn gửi ngầm không mở tab Gmail
+    const SUPPORT_WEBHOOK_URL = '';
     const MAX_FILE_BYTES = 1024 * 1024 * 1024;
     const CHECKIN_COOLDOWN_MS = 24 * 60 * 60 * 1000;
 
@@ -803,6 +788,7 @@
 
     const ACCOUNTS_KEY = 'vsat_local_accounts_v1', SESSION_KEY = 'vsat_local_session_v1';
     const CHAT_KEY = 'vsat_max_chat_v2', THEME_KEY = 'vsat_max_theme_v1', SOUND_KEY = 'vsat_max_sound_v1', TICK_KEY = 'vsat_max_tick_v1', RULES_KEY = 'vsat_max_rules_accepted_v1', TICKETS_KEY = 'vsat_max_support_tickets_v1';
+    const FX_KEY = 'vsat_max_fx_v1', FX_DENSITY_KEY = 'vsat_max_fx_density_v1';
 
     const authView = document.getElementById('auth-view'), appShell = document.getElementById('app-shell'), authStatus = document.getElementById('auth-status');
     const drawerBackdrop = document.getElementById('drawer-backdrop'), rankModal = document.getElementById('rank-modal'), rulesModal = document.getElementById('rules-modal');
@@ -1095,45 +1081,16 @@
     function paintFocus() { const s = focusMode === 'countdown' ? focusLeftSec : focusElapsedSec; document.getElementById('focus-clock').textContent = `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; document.getElementById('focus-ring').style.setProperty('--p', `${focusMode === 'countdown' ? Math.max(0, Math.min(100, (focusLeftSec / focusDurationSec) * 100)) : 100}%`); focusSyncRanks(); }
     function stopFocus(lbl, bonus = 0) { clearInterval(focusTimer); focusTimer = null; commitFocusMinutes(bonus); if (lbl) document.getElementById('focus-state').textContent = lbl; paintFocus(); }
 
-    /* Support (Gửi về Gmail Admin ttuanquoc21@gmail.com) */
+    /* Support */
     const getLocalTickets = () => { try { return JSON.parse(localStorage.getItem(TICKETS_KEY) || '[]'); } catch { return []; } };
     const saveLocalTickets = (l) => localStorage.setItem(TICKETS_KEY, JSON.stringify(l.slice(0, 200)));
     const statusLabel = (s) => s === 'done' ? 'Đã giải quyết' : s === 'doing' ? 'Đang xử lý' : 'Đã gửi Gmail';
+    function renderTicketCard(t) { const st = t.status || 'open'; return `<div class="ticket-card"><div class="ticket-head"><strong style="color:var(--strong);">${escapeHtml(t.title)}</strong><span class="ticket-badge ${st}">${statusLabel(st)}</span></div><div class="mono" style="font-size:11.5px; color:var(--muted); margin-top:4px;">Từ: ${escapeHtml(t.user_name || t.user_id)} • ${escapeHtml(t.category || 'bug')} • ${escapeHtml(t.created_at || '')}</div><div style="font-size:13.5px; margin-top:8px; white-space:pre-wrap;">${escapeHtml(t.description)}</div></div>`; }
+    function renderSupportPage() { document.getElementById('admin-support-card').style.display = 'none'; const mine = getLocalTickets().filter(t => t.user_id === (currentUser?.id || 'guest')); document.getElementById('my-tickets-list').innerHTML = mine.length ? mine.map(t => renderTicketCard(t)).join('') : '<div style="color:var(--muted); font-size:13px;">Chưa có phiếu nào.</div>'; }
+    function buildGmailLinks({ sender, category, title, description, context }) { const subject = `[V-SAT Hỗ trợ - ${category}] ${title}`; const body = `Người gửi: ${sender}\nNgữ cảnh: ${context}\nThời gian: ${new Date().toLocaleString('vi-VN')}\n\nNội dung:\n${description}`; return { gmailWeb: `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(ADMIN_GMAIL)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`, mailto: `mailto:${ADMIN_GMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}` }; }
 
-    function renderTicketCard(t) {
-      const st = t.status || 'open';
-      return `<div class="ticket-card"><div class="ticket-head"><strong style="color:var(--strong);">${escapeHtml(t.title)}</strong><span class="ticket-badge ${st}">${statusLabel(st)}</span></div><div class="mono" style="font-size:11.5px; color:var(--muted); margin-top:4px;">Từ: ${escapeHtml(t.user_name || t.user_id)} • ${escapeHtml(t.category || 'bug')} • ${escapeHtml(t.created_at || '')}</div><div style="font-size:13.5px; margin-top:8px; white-space:pre-wrap;">${escapeHtml(t.description)}</div></div>`;
-    }
-
-    function renderSupportPage() {
-      document.getElementById('admin-support-card').style.display = 'none';
-      const mine = getLocalTickets().filter(t => t.user_id === (currentUser?.id || 'guest'));
-      document.getElementById('my-tickets-list').innerHTML = mine.length ? mine.map(t => renderTicketCard(t)).join('') : '<div style="color:var(--muted); font-size:13px;">Chưa có phiếu nào.</div>';
-    }
-
-    function buildGmailLinks({ sender, category, title, description, context }) {
-      const subject = `[V-SAT Hỗ trợ - ${category}] ${title}`;
-      const body = `Người gửi: ${sender}\nNgữ cảnh: ${context}\nThời gian: ${new Date().toLocaleString('vi-VN')}\n\nNội dung:\n${description}`;
-      return {
-        gmailWeb: `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(ADMIN_GMAIL)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
-        mailto: `mailto:${ADMIN_GMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
-      };
-    }
-
-    function renderUploadedFiles() {
-      const box = document.getElementById('uploaded-file-list'), items = Array.from(sessionFiles.values());
-      box.innerHTML = items.length ? items.map(f => `<div class="file-row"><div><strong>${escapeHtml(f.name)}</strong> <span class="mono" style="font-size:11.5px; color:var(--muted);">${formatBytes(f.size)}</span></div><div style="display:flex; gap:6px;"><a class="btn btn-soft" href="${f.url}" download="${escapeHtml(f.name)}" style="text-decoration:none;">Tải về</a><button class="btn btn-danger" type="button" data-del-file="${escapeHtml(f.id)}">Xóa</button></div></div>`).join('') : '<div style="color:var(--muted); font-size:13px;">Chưa có file.</div>';
-      box.querySelectorAll('[data-del-file]').forEach(b => b.addEventListener('click', () => { const cur = sessionFiles.get(b.dataset.delFile); if (cur?.url) URL.revokeObjectURL(cur.url); sessionFiles.delete(b.dataset.delFile); renderUploadedFiles(); }));
-    }
-    function handleUserFileUpload(file) {
-      if (!file) return;
-      if (file.size > MAX_FILE_BYTES) { document.getElementById('upload-status').textContent = `Vượt quá 1 GB: ${formatBytes(file.size)}`; showToast('File > 1 GB!'); return; }
-      const id = `${Date.now()}`, url = URL.createObjectURL(file);
-      sessionFiles.set(id, { id, name: file.name, size: file.size, url });
-      document.getElementById('upload-progress').style.display = 'block'; document.getElementById('upload-progress-bar').style.width = '100%';
-      document.getElementById('upload-status').textContent = `Đã tải: ${file.name} (${formatBytes(file.size)})`;
-      renderUploadedFiles();
-    }
+    function renderUploadedFiles() { const box = document.getElementById('uploaded-file-list'), items = Array.from(sessionFiles.values()); box.innerHTML = items.length ? items.map(f => `<div class="file-row"><div><strong>${escapeHtml(f.name)}</strong> <span class="mono" style="font-size:11.5px; color:var(--muted);">${formatBytes(f.size)}</span></div><div style="display:flex; gap:6px;"><a class="btn btn-soft" href="${f.url}" download="${escapeHtml(f.name)}" style="text-decoration:none;">Tải về</a><button class="btn btn-danger" type="button" data-del-file="${escapeHtml(f.id)}">Xóa</button></div></div>`).join('') : '<div style="color:var(--muted); font-size:13px;">Chưa có file.</div>'; box.querySelectorAll('[data-del-file]').forEach(b => b.addEventListener('click', () => { const cur = sessionFiles.get(b.dataset.delFile); if (cur?.url) URL.revokeObjectURL(cur.url); sessionFiles.delete(b.dataset.delFile); renderUploadedFiles(); })); }
+    function handleUserFileUpload(file) { if (!file) return; if (file.size > MAX_FILE_BYTES) { document.getElementById('upload-status').textContent = `Vượt quá 1 GB: ${formatBytes(file.size)}`; showToast('File > 1 GB!'); return; } const id = `${Date.now()}`, url = URL.createObjectURL(file); sessionFiles.set(id, { id, name: file.name, size: file.size, url }); document.getElementById('upload-progress').style.display = 'block'; document.getElementById('upload-progress-bar').style.width = '100%'; document.getElementById('upload-status').textContent = `Đã tải: ${file.name} (${formatBytes(file.size)})`; renderUploadedFiles(); }
 
     function renderRoomStatus() { const r = getRoomCode(); document.getElementById('room-input').value = r === 'CHUNG' ? '' : r; document.getElementById('room-status').textContent = `Phòng: ${r}`; }
     function renderChat() { const r = getRoomCode(); document.getElementById('chat-room-pill').textContent = `Phòng: ${r}`; const list = getRoomChats(r), box = document.getElementById('chat-messages'); box.innerHTML = list.length ? list.map(m => `<div class="chat-msg"><div class="chat-meta">${escapeHtml(m.sender)} • ${escapeHtml(m.time)}</div><div>${escapeHtml(m.text)}</div></div>`).join('') : '<div style="color:var(--muted); font-size:13px;">Chưa có tin nhắn.</div>'; box.scrollTop = box.scrollHeight; }
@@ -1164,87 +1121,46 @@
       renderGamify(); renderQuests(); renderSubjects(); renderGoals(); syncConverterFromGoals(); convertScores(false); renderRoomStatus(); renderPractice(); paintFocus(); renderChat(); renderUploadedFiles(); renderSupportPage(); renderProfile();
     }
 
-    /* Auth: Đăng nhập đúng tên + mật khẩu đã tạo / Tạo tài khoản mới */
+    /* Auth */
     function setAuthMode(mode) {
       authMode = mode;
       document.getElementById('tab-login').classList.toggle('active', mode === 'login');
       document.getElementById('tab-register').classList.toggle('active', mode === 'register');
       document.getElementById('auth-password').setAttribute('autocomplete', mode === 'login' ? 'current-password' : 'new-password');
       document.getElementById('btn-auth-submit').textContent = mode === 'login' ? 'Đăng nhập' : 'Tạo tài khoản';
-      authStatus.textContent = mode === 'login'
-        ? 'Nhập đúng tên và mật khẩu đã tạo rồi bấm Đăng nhập.'
-        : 'Tạo tài khoản mới: nhập tên + mật khẩu rồi bấm Tạo tài khoản.';
+      authStatus.textContent = mode === 'login' ? 'Nhập đúng tên và mật khẩu đã tạo rồi bấm Đăng nhập.' : 'Tạo tài khoản mới: nhập tên + mật khẩu rồi bấm Tạo tài khoản.';
     }
     document.getElementById('tab-login').addEventListener('click', () => setAuthMode('login'));
     document.getElementById('tab-register').addEventListener('click', () => setAuthMode('register'));
 
     document.getElementById('local-auth-form').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const nameInput = document.getElementById('auth-username');
-      const passInput = document.getElementById('auth-password');
-      const name = (nameInput.value || '').trim();
-      const password = passInput.value || '';
+      const name = (document.getElementById('auth-username').value || '').trim();
+      const password = document.getElementById('auth-password').value || '';
       if (!name || !password) return;
-
       try {
-        const norm = name.toLowerCase();
-        const passHash = await hashPassword(password);
-        const accounts = getAccounts();
-
+        const norm = name.toLowerCase(), passHash = await hashPassword(password), accounts = getAccounts();
         if (authMode === 'register') {
-          if (accounts[norm]) {
-            authStatus.textContent = 'Tên tài khoản này đã tồn tại. Chuyển sang Đăng nhập để vào.';
-            return;
-          }
-          accounts[norm] = { id: norm, name, passHash };
-          saveAccounts(accounts);
-          localStorage.setItem(SESSION_KEY, norm);
-          enterApp(accounts[norm]);
-          showToast('Đã tạo tài khoản');
-          return;
+          if (accounts[norm]) { authStatus.textContent = 'Tên tài khoản này đã tồn tại. Chuyển sang Đăng nhập để vào.'; return; }
+          accounts[norm] = { id: norm, name, passHash }; saveAccounts(accounts); localStorage.setItem(SESSION_KEY, norm); enterApp(accounts[norm]); showToast('Đã tạo tài khoản'); return;
         }
-
-        if (!accounts[norm]) {
-          authStatus.textContent = 'Không tìm thấy tài khoản này. Kiểm tra lại tên hoặc bấm Tạo tài khoản.';
-          return;
-        }
-        if (accounts[norm].passHash !== passHash) {
-          authStatus.textContent = 'Sai mật khẩu! Nhập đúng mật khẩu đã tạo.';
-          return;
-        }
-        localStorage.setItem(SESSION_KEY, norm);
-        enterApp(accounts[norm]);
-        showToast(`Chào ${accounts[norm].name}`);
-      } catch (err) {
-        authStatus.textContent = `Lỗi đăng nhập: ${err?.message || 'Không thể truy cập bộ nhớ.'}`;
-      }
+        if (!accounts[norm]) { authStatus.textContent = 'Không tìm thấy tài khoản này. Kiểm tra lại tên hoặc bấm Tạo tài khoản.'; return; }
+        if (accounts[norm].passHash !== passHash) { authStatus.textContent = 'Sai mật khẩu! Nhập đúng mật khẩu đã tạo.'; return; }
+        localStorage.setItem(SESSION_KEY, norm); enterApp(accounts[norm]); showToast(`Chào ${accounts[norm].name}`);
+      } catch (err) { authStatus.textContent = `Lỗi đăng nhập: ${err?.message || 'Không thể truy cập bộ nhớ.'}`; }
     });
 
-    document.getElementById('btn-logout').addEventListener('click', () => {
-      localStorage.removeItem(SESSION_KEY);
-      currentUser = null;
-      appShell.style.display = 'none';
-      authView.style.display = 'grid';
-      setAuthMode('login');
-    });
+    document.getElementById('btn-logout').addEventListener('click', () => { localStorage.removeItem(SESSION_KEY); currentUser = null; appShell.style.display = 'none'; authView.style.display = 'grid'; setAuthMode('login'); });
 
-    /* Support submit -> gửi về Gmail Admin */
+    /* Support */
     document.getElementById('support-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       const title = document.getElementById('sup-title').value.trim(), description = document.getElementById('sup-desc').value.trim(), category = document.getElementById('sup-type').value;
       const context = document.getElementById('sup-attach-ctx').checked ? `Combo ${getSelectedCombo().code} | Môn ${activeSubjectId} | Phòng ${getRoomCode()}` : 'Không đính kèm';
       const sender = currentUser?.name || 'Học viên';
-      const payload = { id: `t_${Date.now()}`, user_id: currentUser?.id || 'guest', user_name: sender, category, title, description, context, status: 'open', created_at: new Date().toLocaleString('vi-VN') };
-      saveLocalTickets([payload, ...getLocalTickets()]);
+      saveLocalTickets([{ id: `t_${Date.now()}`, user_id: currentUser?.id || 'guest', user_name: sender, category, title, description, context, status: 'open', created_at: new Date().toLocaleString('vi-VN') }, ...getLocalTickets()]);
       renderSupportPage();
-
-      if (SUPPORT_WEBHOOK_URL) {
-        try {
-          const res = await fetch(SUPPORT_WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ to: ADMIN_GMAIL, sender, category, title, description, context }) });
-          if (res.ok) { e.target.reset(); showToast(`Đã gửi hỗ trợ tới ${ADMIN_GMAIL}`); return; }
-        } catch {}
-      }
-
+      if (SUPPORT_WEBHOOK_URL) { try { const res = await fetch(SUPPORT_WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ to: ADMIN_GMAIL, sender, category, title, description, context }) }); if (res.ok) { e.target.reset(); showToast(`Đã gửi hỗ trợ tới ${ADMIN_GMAIL}`); return; } } catch {} }
       const links = buildGmailLinks({ sender, category, title, description, context });
       window.open(links.gmailWeb, '_blank', 'noopener,noreferrer');
       window.location.href = links.mailto;
@@ -1296,17 +1212,86 @@
     document.getElementById('btn-import-json').addEventListener('click', () => document.getElementById('import-json-file').click());
     document.getElementById('import-json-file').addEventListener('change', e => { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => { try { const d = JSON.parse(String(r.result)); Object.entries(d).forEach(([k, v]) => localStorage.setItem(key(k), String(v))); enterApp(currentUser); showToast('Đã nhập JSON'); } catch { showToast('JSON lỗi'); } }; r.readAsText(f); });
 
+    /* FX Canvas Engine */
+    const fxCanvas = document.getElementById('fx-canvas'), fxCtx = fxCanvas ? fxCanvas.getContext('2d') : null;
+    const fxDensityInput = document.getElementById('fx-density'), fxDensityVal = document.getElementById('fx-density-val');
+    const fxStatusPill = document.getElementById('fx-status-pill'), tetBanner = document.getElementById('tet-banner');
+    let fxMode = localStorage.getItem(FX_KEY) || 'off';
+    let fxDensity = Math.max(12, Math.min(70, Number(localStorage.getItem(FX_DENSITY_KEY) || 30)));
+    let fxParticles = [], fxSparks = [], fxRaf = null;
+
+    function resizeFxCanvas() {
+      if (!fxCanvas) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      fxCanvas.width = Math.floor(window.innerWidth * dpr);
+      fxCanvas.height = Math.floor(window.innerHeight * dpr);
+      if (fxCtx) fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    function makeParticle(mode, randomY = true) {
+      const w = window.innerWidth, h = window.innerHeight;
+      const palette = mode === 'leaves' ? ['#22c55e', '#84cc16', '#eab308', '#f97316']
+        : mode === 'blossom' ? ['#f472b6', '#fbcfe8', '#fde047', '#fb7185']
+        : mode === 'tet' ? ['#ef4444', '#facc15', '#fb7185', '#fef08a']
+        : mode === 'stars' ? ['#e0f2fe', '#fde047', '#c084fc', '#ffffff']
+        : ['#f8fafc', '#e2e8f0', '#bae6fd'];
+      return { x: Math.random() * w, y: randomY ? Math.random() * h : -20 - Math.random() * 60, r: mode === 'snow' ? 2 + Math.random() * 3.5 : 4 + Math.random() * 5, vx: (Math.random() - 0.5) * (mode === 'stars' ? 2.4 : 1.1), vy: mode === 'snow' ? 0.8 + Math.random() * 1.4 : 1.2 + Math.random() * 2.1, rot: Math.random() * Math.PI * 2, vr: (Math.random() - 0.5) * 0.08, color: palette[Math.floor(Math.random() * palette.length)] };
+    }
+    function spawnFirework() {
+      const cx = 80 + Math.random() * Math.max(120, window.innerWidth - 160);
+      const cy = 60 + Math.random() * Math.max(120, window.innerHeight * 0.45);
+      const colors = ['#facc15', '#ef4444', '#38bdf8', '#f472b6', '#4ade80'], c = colors[Math.floor(Math.random() * colors.length)];
+      for (let i = 0; i < 18; i++) { const ang = (Math.PI * 2 * i) / 18, spd = 1.6 + Math.random() * 2.8; fxSparks.push({ x: cx, y: cy, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, life: 1, color: c }); }
+    }
+    function syncFxUi() {
+      document.querySelectorAll('#fx-card-grid .fx-card').forEach(card => card.classList.toggle('active', card.dataset.fx === fxMode));
+      if (fxDensityInput) fxDensityInput.value = String(fxDensity);
+      if (fxDensityVal) fxDensityVal.textContent = String(fxDensity);
+      const labels = { off: 'Đang tắt', leaves: 'Lá rơi', blossom: 'Hoa mai / đào', tet: 'Tết rực rỡ', snow: 'Tuyết rơi', stars: 'Sao băng' };
+      if (fxStatusPill) fxStatusPill.textContent = labels[fxMode] || 'Đang tắt';
+      document.body.classList.toggle('tet-active', fxMode === 'tet');
+      if (tetBanner) tetBanner.classList.toggle('show', fxMode === 'tet');
+    }
+    function renderFxFrame() {
+      if (!fxCtx || fxMode === 'off') { fxRaf = null; return; }
+      const w = window.innerWidth, h = window.innerHeight;
+      fxCtx.clearRect(0, 0, w, h);
+      for (const p of fxParticles) {
+        p.x += p.vx + Math.sin(p.rot) * 0.35; p.y += p.vy; p.rot += p.vr;
+        if (p.y > h + 30 || p.x < -40 || p.x > w + 40) Object.assign(p, makeParticle(fxMode, false));
+        fxCtx.save(); fxCtx.translate(p.x, p.y); fxCtx.rotate(p.rot); fxCtx.fillStyle = p.color; fxCtx.globalAlpha = fxMode === 'stars' ? 0.85 : 0.9;
+        fxCtx.beginPath();
+        if (fxMode === 'snow' || fxMode === 'stars') fxCtx.arc(0, 0, p.r * 0.65, 0, Math.PI * 2);
+        else fxCtx.ellipse(0, 0, p.r, p.r * 0.52, 0, 0, Math.PI * 2);
+        fxCtx.fill(); fxCtx.restore();
+      }
+      if (fxMode === 'tet' && Math.random() < 0.03) spawnFirework();
+      for (let i = fxSparks.length - 1; i >= 0; i--) {
+        const s = fxSparks[i]; s.x += s.vx; s.y += s.vy; s.vy += 0.04; s.life -= 0.022;
+        if (s.life <= 0) { fxSparks.splice(i, 1); continue; }
+        fxCtx.globalAlpha = Math.max(0, s.life); fxCtx.fillStyle = s.color; fxCtx.beginPath(); fxCtx.arc(s.x, s.y, 2.4, 0, Math.PI * 2); fxCtx.fill();
+      }
+      fxCtx.globalAlpha = 1;
+      fxRaf = requestAnimationFrame(renderFxFrame);
+    }
+    function applyFxMode(mode) {
+      fxMode = mode || 'off'; localStorage.setItem(FX_KEY, fxMode); syncFxUi();
+      cancelAnimationFrame(fxRaf); fxRaf = null; fxSparks = [];
+      if (fxCtx) fxCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      if (fxMode === 'off') { fxParticles = []; return; }
+      fxParticles = Array.from({ length: fxDensity }, () => makeParticle(fxMode, true));
+      if (fxMode === 'tet') spawnFirework();
+      fxRaf = requestAnimationFrame(renderFxFrame);
+    }
+    window.addEventListener('resize', resizeFxCanvas);
+    document.querySelectorAll('#fx-card-grid .fx-card').forEach(btn => btn.addEventListener('click', () => applyFxMode(btn.dataset.fx)));
+    if (fxDensityInput) fxDensityInput.addEventListener('input', () => { fxDensity = Math.max(12, Math.min(70, Number(fxDensityInput.value) || 30)); localStorage.setItem(FX_DENSITY_KEY, String(fxDensity)); if (fxDensityVal) fxDensityVal.textContent = String(fxDensity); if (fxMode !== 'off') applyFxMode(fxMode); });
+    resizeFxCanvas(); applyFxMode(fxMode);
+
     syncSoundBtn(); syncTickBtn(); applyTheme(localStorage.getItem(THEME_KEY) || 'dark');
     if (localStorage.getItem(RULES_KEY) !== '1') openRulesModal();
-    const savedSession = localStorage.getItem(SESSION_KEY);
-    const accounts = getAccounts();
-    if (savedSession && accounts[savedSession]) {
-      enterApp(accounts[savedSession]);
-    } else {
-      authView.style.display = 'grid';
-      appShell.style.display = 'none';
-      setAuthMode('login');
-    }
+    const savedSession = localStorage.getItem(SESSION_KEY), accounts = getAccounts();
+    if (savedSession && accounts[savedSession]) enterApp(accounts[savedSession]);
+    else { authView.style.display = 'grid'; appShell.style.display = 'none'; setAuthMode('login'); }
   </script>
 </body>
 </html>
